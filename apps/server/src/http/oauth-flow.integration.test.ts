@@ -14,7 +14,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 		const method = "client_secret_post";
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth, handleOAuth } = await import("./auth");
 		// Better Auth disables origin checks by default in test mode; exercise production behavior.
@@ -232,7 +232,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("signs the official app in without the consent screen and still records a grant it can disconnect", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth } = await import("./auth");
 		const { verifyOAuthToken } = await import("@reactive-resume/auth/config");
@@ -335,7 +335,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("asks for consent once an owned client's callback changes", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth } = await import("./auth");
 		const origin = process.env.APP_URL;
@@ -414,7 +414,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("asks for consent for a client whose stored callback no longer matches", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth } = await import("./auth");
 		const { db } = await import("@reactive-resume/db/client");
@@ -487,7 +487,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("refuses authorization without a resource, reporting to the registered callback only", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth } = await import("./auth");
 		const { db } = await import("@reactive-resume/db/client");
@@ -574,7 +574,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("registers desktop clients' payloads and binds codes to their exact callbacks", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth, handleOAuth } = await import("./auth");
 		const { verifyOAuthToken } = await import("@reactive-resume/auth/config");
@@ -773,7 +773,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("keeps guest accounts from granting, reusing or redeeming access", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth, handleOAuth } = await import("./auth");
 		const { db } = await import("@reactive-resume/db/client");
@@ -900,7 +900,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("serves pre-login client details only for an unexpired request signed for that client", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth, handleOAuth } = await import("./auth");
 		const origin = process.env.APP_URL;
@@ -973,7 +973,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("refuses UserInfo for a token without offline_access once its session ends", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
-		process.env.APP_URL = "http://localhost:33920";
+		process.env.APP_URL = "https://resume.example.com";
 		process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 		const { handleAuth, handleOAuth } = await import("./auth");
 		const { db } = await import("@reactive-resume/db/client");
@@ -1064,7 +1064,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 		async (mode) => {
 			if (!databaseURL) return;
 			process.env.DATABASE_URL = databaseURL;
-			process.env.APP_URL = "http://localhost:33920";
+			process.env.APP_URL = "https://resume.example.com";
 			process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 			const { handleAuth, handleOAuth } = await import("./auth");
 			const origin = process.env.APP_URL;
