@@ -1,0 +1,23 @@
+---
+title: "Self-host Interview Helper with Docker"
+description: "Build and run Interview Helper from a local source checkout."
+---
+
+Clone the source and create your local configuration.
+
+```sh
+git clone https://github.com/archivv-nptel/interview-helper.git
+cd interview-helper
+(
+  set -euC
+  umask 077
+  auth_secret=$(openssl rand -hex 32)
+  encryption_secret=$(openssl rand -hex 32)
+  printf 'AUTH_SECRET=%s\nENCRYPTION_SECRET=%s\n' "$auth_secret" "$encryption_secret" > .env
+)
+docker compose up -d --build
+```
+
+The stack builds `interview-helper:local` and runs PostgreSQL, Redis, and SeaweedFS. It publishes the app on localhost port 8080. Set `APP_PORT` and `APP_URL` together if you change the public port. For uploads stored on disk, set `STORAGE_BACKEND=local` and `LOCAL_STORAGE_PATH=/app/data`.
+
+The server requires generated `AUTH_SECRET` and `ENCRYPTION_SECRET` values for local and hosted Docker deployments. Set `APP_URL` to your HTTPS origin when deploying beyond localhost. Keep application secrets and Compose volumes outside version control. See the [environment variable reference](/self-hosting/environment-variables) for optional authentication, SMTP, fonts, and AI providers.

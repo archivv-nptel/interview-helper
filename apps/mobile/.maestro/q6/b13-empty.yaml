@@ -1,0 +1,14 @@
+# B13 · With no visitors: "No visitors yet. Share your link to see views here."
+appId: io.github.archivvnptel.interviewhelper.storyboard
+---
+- launchApp:
+    clearState: true
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://storyboard/B13-Visitors?theme=light
+- extendedWaitUntil:
+    visible:
+      id: storyboard-ready
+    timeout: 90000
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://builder/resume-product/share/activity?preset=no-visitors
+- extendedWaitUntil:
+    visible: No visitors yet. Share your link to see views here.
+    timeout: 10000

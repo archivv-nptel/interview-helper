@@ -1,0 +1,48 @@
+# VCS and editor state
+.git
+.cursor
+.DS_Store
+.vite-hooks
+
+# Local configuration and runtime state
+.env*
+/data
+
+# Dependency and package-manager caches
+node_modules
+**/node_modules
+.pnpm-store
+
+# Native projects and assets are outside the web/server Docker build.
+apps/mobile/*
+!apps/mobile/package.json
+
+# Build, test, and framework output
+dist
+**/dist
+.nitro
+.output
+.vercel
+.netlify
+**/.tanstack
+**/.wrangler
+**/dist-prerender
+**/dist-cloudflare
+**/coverage
+**/reports
+**/test-results
+**/playwright-report
+
+# Generated service-worker assets are rebuilt during the web build.
+apps/web/public/sw.js
+apps/web/public/workbox-*.js
+apps/web/public/capture-helper
+apps/web/public/capture-helper.zip
+
+# Local framework caches and downloaded font mirror
+**/.cache
+**/.turbo
+**/.vite
+**/.expo
+**/build
+/fonts-mirror

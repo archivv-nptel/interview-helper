@@ -1,0 +1,30 @@
+# A4 · Allow plays success and returns; Deny returns; a request without its redirect is invalid.
+appId: io.github.archivvnptel.interviewhelper.storyboard
+---
+- launchApp:
+    clearState: true
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://storyboard/A4-Allow?theme=light
+- extendedWaitUntil:
+    visible:
+      id: storyboard-ready
+    timeout: 90000
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://dev/haptics?overlay=1&clear=1
+- waitForAnimationToEnd
+- tapOn:
+    id: consent-allow
+- waitForAnimationToEnd
+- assertNotVisible: Allow Claude to use your Interview Helper?
+- assertVisible:
+    id: haptic-log
+    text: success
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://consent
+- assertVisible: Allow Claude to use your Interview Helper?
+- tapOn: Deny
+- waitForAnimationToEnd
+- assertNotVisible: Allow Claude to use your Interview Helper?
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://consent?client_id=unknown&sig=stale
+- assertVisible: This connection request is invalid or has expired. Start the connection again from your client.
+# Loading: the spinner with its words (storyboard `preset=loading` holds the request in flight).
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://consent?preset=loading
+- waitForAnimationToEnd
+- assertVisible: Loading connection request…

@@ -1,0 +1,17 @@
+appId: io.github.archivvnptel.interviewhelper.storyboard
+---
+- launchApp:
+    clearState: true
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://storyboard/B17-Proposals?theme=light
+- extendedWaitUntil:
+    visible:
+      id: storyboard-ready
+    timeout: 90000
+- assertVisible: Proposed edits
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://dev/haptics?overlay=1&clear=1
+- waitForAnimationToEnd
+- tapOn:
+    id: proposal-accept-1
+- assertVisible:
+    id: haptic-log
+    text: light

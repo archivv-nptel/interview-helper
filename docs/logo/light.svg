@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Interview Helper</title>
+  <path fill="none" stroke="#171d1a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M116 103h280v132H257l-52 41v-41h-89zM164 145h30m-15 0v48m-15 0h30m63-48v48m62-48v48m-62-24h62"/>
+  <text x="256" y="351" fill="#171d1a" font-family="sans-serif" font-size="61" font-weight="700" text-anchor="middle">Interview</text>
+  <text x="256" y="422" fill="#171d1a" font-family="sans-serif" font-size="61" font-weight="700" text-anchor="middle">Helper</text>
+</svg>

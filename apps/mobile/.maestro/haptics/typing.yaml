@@ -1,0 +1,26 @@
+# B3: typing plays no haptic.
+appId: io.github.archivvnptel.interviewhelper.storyboard
+---
+- launchApp:
+    clearState: true
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://storyboard/B3-Entry?theme=light
+- extendedWaitUntil:
+    visible:
+      id: storyboard-ready
+    timeout: 90000
+- extendedWaitUntil:
+    visible: Company
+    timeout: 15000
+- waitForAnimationToEnd
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://dev/haptics?overlay=1&clear=1
+- waitForAnimationToEnd
+- tapOn: Northwind Labs
+- inputText: " Co"
+- tapOn: Location
+- inputText: " centre"
+- assertNotVisible:
+    id: haptic-log
+    text: ".*(selection|light|medium|rigid|soft|success|warning|error|toggle).*"
+- assertVisible:
+    id: haptic-log
+    text: ""

@@ -1,0 +1,397 @@
+name: CI
+run-name: ${{ inputs.live_smoke && 'Deployment smoke test' || 'CI' }} · ${{ github.head_ref || github.ref_name }}
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      live_smoke:
+        description: Run only the smoke test against the dedicated Vercel test deployment
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  NODE_OPTIONS: --max-old-space-size=6144
+
+jobs:
+  test:
+    name: Run ${{ matrix.suite == 'Unit' && 'unit' || 'browser' }} tests
+    if: ${{ !inputs.live_smoke }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON((github.repository == 'reactive-resume/reactive-resume' || github.event_name == 'workflow_dispatch') && '["Unit","Browser"]' || '["Unit"]') }}
+    env:
+      DISABLE_GITHUB_STATS: "true"
+      APP_URL: http://localhost:3000
+      PORT: "3000"
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      # Public fixtures for disposable CI services.
+      AUTH_SECRET: isolated-ci-auth-secret-32-characters
+      ENCRYPTION_SECRET: isolated-ci-encryption-secret-32-characters
+      FLAG_DISABLE_SIGNUPS: "false"
+      FLAG_DISABLE_EMAIL_AUTH: "false"
+      FLAG_ENABLE_GUEST_LOGIN: "true"
+      FLAG_DISABLE_API_RATE_LIMIT: "true"
+      # The assistant spec talks to a scripted provider on 127.0.0.1.
+      FLAG_ALLOW_UNSAFE_AI_BASE_URL: "true"
+      # Real-database unit suites. The cover-letter suite works in its own schema; the OAuth flow suite writes
+      # signing keys under its own secret, so it gets a database the e2e server never reads.
+      COVER_LETTER_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      INTEGRATIONS_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      OAUTH_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/oauth_test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          # The unit job compares against its base, which is one commit back; see the next step.
+          fetch-depth: ${{ matrix.suite == 'Unit' && '2' || '1' }}
+
+      # A pull request checks out its merge commit, whose first parent is the base it was merged with.
+      # A push of several commits starts further back than the two commits fetched, so that one is fetched.
+      - name: Resolve the comparison base
+        if: matrix.suite == 'Unit'
+        env:
+          PUSH_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          base="${PUSH_BASE:-HEAD^1}"
+          if [[ "$base" == 0000000000000000000000000000000000000000 ]]; then base=HEAD; fi
+          git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$base" || base=HEAD
+          echo "BASE_REF=$(git rev-parse "$base")" >> "$GITHUB_ENV"
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: VP_GIT_HOOKS=0 pnpm install --frozen-lockfile
+
+      - name: Restore and save Vite Task cache
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.vite/task-cache
+          key: vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ matrix.suite }}-${{ github.sha }}
+          restore-keys: |
+            vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ matrix.suite }}-
+
+      - name: Review documentation drift
+        if: matrix.suite == 'Unit'
+        run: |
+          if git diff --quiet "$BASE_REF" HEAD -- docs/ tooling/docs/; then
+            exit 0
+          fi
+          pnpm exec vp run docs:check
+
+      - name: Check translation catalogs match source
+        if: matrix.suite == 'Unit'
+        run: pnpm exec vp run lingui:check || { echo "::error::Catalogs are out of sync. Run pnpm lingui:extract and commit apps/web/locales and apps/mobile/locales."; exit 1; }
+
+      - name: Review translation changes
+        if: matrix.suite == 'Unit' && github.event_name == 'pull_request'
+        run: |
+          if git diff --quiet "$BASE_REF" HEAD -- apps/web/locales/ apps/mobile/locales/; then
+            exit 0
+          fi
+          pnpm exec vp run locales:diff --base "$BASE_REF"
+
+      - name: Install PDF text extraction tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Check package boundaries
+        if: matrix.suite == 'Unit'
+        run: pnpm exec vp run check:boundaries
+
+      - name: Check lint and formatting
+        if: matrix.suite == 'Unit'
+        run: |
+          pnpm exec vp run lint:agent
+          pnpm exec vp run format:check
+
+      - name: Check agent docs
+        if: matrix.suite == 'Unit'
+        run: pnpm exec vp run check:agent-docs
+
+      - name: Typecheck affected packages
+        if: matrix.suite == 'Unit'
+        run: pnpm typecheck
+
+      - name: Build web and server
+        if: matrix.suite == 'Unit'
+        run: pnpm exec vp run --filter web --filter server bundle
+
+      - name: Prepare test storage
+        run: |
+          storage="$RUNNER_TEMP/interview-helper-e2e-storage"
+          mkdir -p "$storage"
+          echo "LOCAL_STORAGE_PATH=$storage" >> "$GITHUB_ENV"
+
+      - name: Migrate test database
+        run: pnpm exec vp run db:migrate
+
+      - name: Create and migrate OAuth test database
+        if: matrix.suite == 'Unit'
+        run: |
+          psql "$DATABASE_URL" -c "CREATE DATABASE oauth_test"
+          DATABASE_URL="$OAUTH_TEST_DATABASE_URL" pnpm exec vp run db:migrate
+
+      # Discover every package. The 32-vCPU runner tests four packages at once with eight workers each, which
+      # also stops Jest from taking every core; smaller GitHub runners stay serial with two workers to avoid
+      # PDF/rate-limit timeouts. Vitest and Jest both take --maxWorkers.
+      - name: Run unit tests
+        if: matrix.suite == 'Unit'
+        env:
+          # A missing test database URL fails the run instead of skipping the real-database suites.
+          REQUIRE_DB_TESTS: "1"
+        run: >-
+          pnpm exec vp run --filter '!interview-helper'
+          --concurrency-limit=1
+          test:ci --maxWorkers=2
+
+      # The build and the browser download don't depend on each other, so they overlap.
+      - name: Build application and install Chromium, WebKit and browser dependencies
+        if: matrix.suite == 'Browser'
+        timeout-minutes: 20
+        run: |
+          pnpm exec vp exec -- playwright install --with-deps chromium webkit > "$RUNNER_TEMP/playwright-install.log" 2>&1 &
+          install=$!
+          pnpm exec vp run build
+          wait "$install" || { cat "$RUNNER_TEMP/playwright-install.log"; exit 1; }
+
+      - name: Run browser tests
+        if: matrix.suite == 'Browser'
+        env:
+          CUSTOM_DOMAIN_TARGET: domains.example.test
+          CUSTOM_DOMAIN_PROVIDER_SECRET: isolated-ci-custom-domain-secret
+        run: pnpm exec vp exec -- playwright test --workers=1
+
+      - name: Upload browser test reports and traces
+        if: always() && matrix.suite == 'Browser'
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  check-mobile-bundle:
+    name: Check mobile Hermes bundle
+    if: ${{ (github.repository == 'reactive-resume/reactive-resume' || github.event_name == 'workflow_dispatch') && (!inputs.live_smoke) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      # App, shared-package and dependency-resolution changes can alter the bundle.
+      # The base is resolved as in the unit job: the merge commit's first parent, or where the push started.
+      - name: Detect mobile changes
+        id: changes
+        env:
+          PUSH_BASE: ${{ github.event_name == 'push' && github.event.before || '' }}
+        run: |
+          base="${PUSH_BASE:-HEAD^1}"
+          if [[ "$base" == 0000000000000000000000000000000000000000 ]]; then base=HEAD; fi
+          git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$base" || base=HEAD
+          if [[ "$base" != HEAD ]] && git diff --quiet "$base" HEAD -- apps/mobile/ packages/ pnpm-lock.yaml pnpm-workspace.yaml patches/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install pnpm
+        if: steps.changes.outputs.changed == 'true'
+        uses: pnpm/action-setup@v6
+      - name: Set up Node.js
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        if: steps.changes.outputs.changed == 'true'
+        run: VP_GIT_HOOKS=0 pnpm install --frozen-lockfile
+      - name: Check motion rules
+        if: steps.changes.outputs.changed == 'true'
+        run: pnpm exec vp run mobile#check:motion
+      - name: Export iOS and Android Hermes bundles
+        if: steps.changes.outputs.changed == 'true'
+        run: pnpm exec vp run mobile#check:bundle
+
+  check-cloudflare:
+    name: Check Cloudflare compatibility
+    if: ${{ (github.repository == 'reactive-resume/reactive-resume' || github.event_name == 'workflow_dispatch') && (!inputs.live_smoke) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: VP_GIT_HOOKS=0 pnpm install --frozen-lockfile
+      # No cloud account or deployment credentials: forks exercise the real local Workers runtime.
+      - name: Build and validate Cloudflare bundle
+        run: pnpm exec vp run check:cloudflare
+      - name: Run Cloudflare smoke tests
+        run: pnpm exec vp run test:cloudflare
+
+  check-vercel:
+    name: Check Vercel compatibility
+    if: ${{ (github.repository == 'reactive-resume/reactive-resume' || github.event_name == 'workflow_dispatch') && (!inputs.live_smoke) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      APP_URL: http://localhost:3000
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      AUTH_SECRET: isolated-ci-auth-secret-32-characters
+      ENCRYPTION_SECRET: isolated-ci-encryption-secret-32-characters
+      REDIS_URL: redis://localhost:6379
+      STORAGE_BACKEND: blob
+      BLOB_READ_WRITE_TOKEN: vercel_blob_rw_ci_fake_build_only
+      VERCEL: "1"
+      VERCEL_ENV: production
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: VP_GIT_HOOKS=0 pnpm install --frozen-lockfile
+      - name: Restore and save Vite Task cache
+        uses: actions/cache@v6
+        with:
+          path: node_modules/.vite/task-cache
+          key: vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ github.sha }}
+          restore-keys: |
+            vite-task-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-
+      # Local project settings avoid authentication and API calls. Forks receive no cloud credentials.
+      - name: Build Vercel deployment artifact
+        run: |
+          mkdir -p .vercel
+          cat > .vercel/project.json <<'JSON'
+          {
+            "projectId": "prj_ci", "orgId": "team_ci", "projectName": "reactive-resume-ci",
+            "settings": { "framework": "services", "nodeVersion": "26.x", "createdAt": 0 }
+          }
+          JSON
+          pnpm dlx --allow-build=esbuild vercel@65.10.0 build --prod --standalone --yes --global-config "$RUNNER_TEMP/vercel-offline"
+      # Runs the backend Function from a copy outside the checkout, so a dependency the build left out fails here.
+      - name: Verify Vercel function loading and limits
+        run: |
+          node --no-experimental-require-module --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import { cpSync, existsSync, readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const func = '.vercel/output/services/backend/functions/index.func';
+          const config = JSON.parse(readFileSync(`${func}/.vc-config.json`));
+          assert.equal(config.runtime, 'nodejs26.x');
+          assert.equal(config.maxDuration, 300);
+          assert.equal(config.handler, 'apps/server/vercel.mjs');
+          const root = join(process.env.RUNNER_TEMP, 'backend-function');
+          cpSync(func, root, { recursive: true, verbatimSymlinks: true });
+          const { default: app } = await import(join(root, config.handler));
+          const stage = await app.fetch(new Request('http://localhost:3000/api/storage/stage', { method: 'POST', body: '{}' }));
+          assert.equal(stage.status, 401);
+          const home = await app.fetch(new Request('http://localhost:3000/'));
+          assert.equal(home.status, 200);
+          assert.match(await home.text(), /application\/ld\+json/);
+          // The server reads these files at runtime; the build copies them beside the bundle. Without the first,
+          // PDFs quietly render from whole fonts; without the second, link-preview cards fall back to a banner.
+          for (const file of ['harfbuzz-subset.wasm', 'resvg.wasm']) {
+            assert.ok(existsSync(join(root, 'apps/server/dist/wasm', file)), `${file} is missing from the Function`);
+          }
+          process.exit(0);
+          JS
+
+  smoke-test:
+    name: Smoke-test deployment
+    if: github.event_name == 'workflow_dispatch' && inputs.live_smoke
+    runs-on: ubuntu-latest
+    environment: vercel-smoke
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Run dedicated deployment smoke test
+        if: vars.VERCEL_SMOKE_URL != ''
+        env:
+          SMOKE_URL: ${{ vars.VERCEL_SMOKE_URL }}
+          SMOKE_AI_BASE_URL: ${{ vars.VERCEL_SMOKE_AI_BASE_URL }}
+          SMOKE_AI_API_KEY: ${{ secrets.VERCEL_SMOKE_AI_API_KEY }}
+        run: node tooling/deployment/smoke.mjs

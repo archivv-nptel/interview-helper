@@ -1,0 +1,18 @@
+# A3: a wrong two-step code clears the boxes, says so and plays `error`.
+appId: io.github.archivvnptel.interviewhelper.storyboard
+---
+- launchApp:
+    clearState: true
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://dev/haptics?overlay=1&clear=1
+- waitForAnimationToEnd
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://two-step
+- tapOn:
+    id: two-step-code
+- inputText: "000000"
+- extendedWaitUntil:
+    visible: "That code doesn't match. Check it and try again."
+    timeout: 5000
+- waitForAnimationToEnd
+- assertVisible:
+    id: haptic-log
+    text: error

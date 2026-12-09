@@ -1,0 +1,24 @@
+appId: io.github.archivvnptel.interviewhelper.storyboard
+---
+- launchApp:
+    clearState: true
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://storyboard/D6-Trash?theme=light
+- extendedWaitUntil:
+    visible:
+      id: storyboard-ready
+    timeout: 90000
+- assertVisible: Junior designer 2021
+- openLink: io.github.archivvnptel.interviewhelper.storyboard://dev/haptics?overlay=1&clear=1
+- waitForAnimationToEnd
+- tapOn:
+    id: trash-resume-junior
+- tapOn: Delete permanently…
+- assertVisible: Delete 1 document permanently?
+- assertVisible:
+    id: haptic-log
+    text: ""
+- tapOn: Delete permanently
+- assertNotVisible: Junior designer 2021
+- assertVisible:
+    id: haptic-log
+    text: warning
