@@ -7,6 +7,7 @@ import { composeCoverLetter, createCoverLetterResumeData } from "@reactive-resum
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { coverLetterContentSchema } from "@reactive-resume/schema/cover-letter/data";
+import { CAREER_GRAPH_MIME, serializeCareerGraph } from "@reactive-resume/schema/resume/career-graph";
 import { writableResumeDataSchema } from "@reactive-resume/schema/resume/write";
 import { getExportFileName } from "@reactive-resume/utils/file";
 import { contentDisposition } from "@reactive-resume/utils/http";
@@ -17,7 +18,7 @@ import { resumeService } from "../resume/service";
 
 const exportInput = z.object({
 	id: z.string().min(1),
-	format: z.enum(["pdf", "docx", "odt", "md", "json"]),
+	format: z.enum(["pdf", "docx", "odt", "md", "json", "jsonld"]),
 });
 const exportOutput = z.object({ headers: z.object({ "content-disposition": z.string() }), body: z.file() });
 const pdfOutput = z.object({
@@ -66,6 +67,7 @@ export async function fileResponse(
 	let body: File;
 	try {
 		if (format === "json") body = new File([JSON.stringify(json, null, 2)], filename, { type: "application/json" });
+		else if (format === "jsonld") body = new File([serializeCareerGraph(data)], filename, { type: CAREER_GRAPH_MIME });
 		else if (format === "pdf") {
 			const { createResumePdfFile } = await import("@reactive-resume/pdf/server");
 			body = await createResumePdfFile({
@@ -100,8 +102,8 @@ export const documentExports = {
 			path: "/resumes/{id}/exports/{format}",
 			tags: ["Resumes"],
 			operationId: "exportResumeFile",
-			summary: "Download a resume in PDF, DOCX, ODT, Markdown or JSON",
-			description: "Renders the resume as a file in the chosen format.",
+			summary: "Download a resume in PDF, DOCX, ODT, Markdown, JSON or JSON-LD",
+			description: "JSON and JSON-LD include hidden entries and private notes. JSON-LD adds a Schema.org career graph.",
 			outputStructure: "detailed",
 		})
 		.input(exportInput)
@@ -109,7 +111,9 @@ export const documentExports = {
 		.use(pdfExportRateLimit)
 		.handler(async ({ context, input }) => {
 			const resume = await resumeService.getById({ id: input.id, userId: context.user.id });
-			return fileResponse(getResumeExportData(resume.data, "resume"), resume.name, input.format, resume.data);
+			context.resHeaders?.set("Cache-Control", "private, no-store");
+			const data = input.format === "jsonld" ? resume.data : getResumeExportData(resume.data, "resume");
+			return fileResponse(data, resume.name, input.format, resume.data);
 		}),
 	letter: protectedProcedure
 		.route({
@@ -124,6 +128,7 @@ export const documentExports = {
 		})
 		.input(
 			exportInput.extend({
+				format: exportInput.shape.format.exclude(["jsonld"]),
 				words: letterWordsSchema.optional(),
 			}),
 		)

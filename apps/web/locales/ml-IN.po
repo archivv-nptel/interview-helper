@@ -4614,6 +4614,10 @@ msgstr "കരിയർ കോച്ച്"
 msgid "Career coach (your key)"
 msgstr "കരിയർ കോച്ച് (നിങ്ങളുടെ കീ)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "ഈ ബ്രൗസറിന് ഡിക്റ്റേഷൻ എടു
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "ഈ ബ്രൗസറിന് ഒരു റിക്കവറി കോപ്പി സൂക്ഷിക്കാനായില്ല. പുറത്തുപോകും മുമ്പ് സേവ് പൂർത്തിയാകാൻ കാത്തിരിക്കുക."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "ഇത് ഈ വിലാസം നിങ്ങളുടേതാണെന്ന് ഉറപ്പാക്കുന്നു; അത് നിങ്ങളുടെ അക്കൗൺ്റ്റ് സുരക്ഷിതമാക്കുന്നു."
@@ -21714,6 +21722,10 @@ msgstr "{0} പ്രമാണങ്ങളിൽ {unarchived} എണ്ണം �
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "{0} പ്രമാണങ്ങളിൽ {unarchived} എണ്ണം ആർക്കൈവിൽനിന്ന് തിരിച്ചെടുത്തു. പേജ് പുതുക്കിയ ശേഷം ആർക്കൈവിൽ ശേഷിക്കുന്നവ തിരിച്ചെടുക്കാൻ വീണ്ടും ശ്രമിക്കുക."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

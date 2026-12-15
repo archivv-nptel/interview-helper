@@ -146667,8 +146667,8 @@
 		"/resumes/{id}/exports/{format}": {
 			"get": {
 				"operationId": "exportResumeFile",
-				"summary": "Download a resume in PDF, DOCX, ODT, Markdown or JSON",
-				"description": "Renders the resume as a file in the chosen format.",
+				"summary": "Download a resume in PDF, DOCX, ODT, Markdown, JSON or JSON-LD",
+				"description": "JSON and JSON-LD include hidden entries and private notes. JSON-LD adds a Schema.org career graph.",
 				"tags": [
 					"Resumes"
 				],
@@ -146692,7 +146692,8 @@
 								"docx",
 								"odt",
 								"md",
-								"json"
+								"json",
+								"jsonld"
 							],
 							"type": "string"
 						}
@@ -149298,8 +149299,8 @@
 		"/resumes/file-imports": {
 			"post": {
 				"operationId": "importResumeFile",
-				"summary": "Import a PDF, resume JSON or LinkedIn archive",
-				"description": "Multipart form with file and format fields. PDF imports read the text layer without AI. For AI-assisted PDF and Word imports, use the AI parsing endpoints then create a resume import.",
+				"summary": "Import a PDF, resume JSON, JSON-LD career graph or LinkedIn archive",
+				"description": "Multipart form with file and format fields. JSON_LD accepts Interview Helper career graphs and keeps the original locale unless overridden. PDF imports read the text layer without AI. For AI-assisted PDF and Word imports, use the AI parsing endpoints then create a resume import.",
 				"tags": [
 					"Resumes"
 				],
@@ -149319,6 +149320,7 @@
 											"REACTIVE_RESUME",
 											"REACTIVE_RESUME_V4",
 											"JSON_RESUME",
+											"JSON_LD",
 											"LINKEDIN",
 											"PDF"
 										],

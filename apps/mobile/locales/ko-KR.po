@@ -1519,6 +1519,10 @@ msgstr "가져오기에는 AI를 사용하지 않습니다. 저장하기 전에 
 msgid "Career"
 msgstr "커리어"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "자격증"
@@ -3857,6 +3861,10 @@ msgstr "구직"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON 백업"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

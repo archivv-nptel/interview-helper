@@ -9,14 +9,15 @@ If you already have a resume, you don't need to retype it. Import the file and I
 
 Interview Helper works out the format from the file's contents, so you don't pick a type.
 
-| File                                         | Needs an AI provider? | Notes                                                                                        |
-| -------------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- |
-| **Interview Helper JSON** (versions 5 and 6) | No                    | Best for backups and moving between accounts or servers. Keeps everything, including design. |
-| **Interview Helper v4 JSON**                 | No                    | Exports from the old version 4 app.                                                          |
-| **JSON Resume** (`.json`)                    | No                    | Files that follow the open [JSON Resume](https://jsonresume.org) standard.                   |
-| **LinkedIn data export** (`.zip`)            | No                    | Reads your profile, positions, education, skills, languages and certifications.              |
-| **PDF**                                      | Optional              | Choose local reading or explicitly approve AI reading.                                       |
-| **Word** (`.docx`)                           | Yes                   | Read by your AI provider.                                                                    |
+| File                                         | Needs an AI provider? | Notes                                                                                                       |
+| -------------------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| **Interview Helper JSON** (versions 5 and 6) | No                    | Best for backups and moving between accounts or servers. Keeps everything, including design.                |
+| **Interview Helper JSON-LD** (`.jsonld`)     | No                    | Restores the complete resume from a [career graph](/guides/json-resume-schema#json-ld-career-graph) export. |
+| **Interview Helper v4 JSON**                 | No                    | Exports from the old version 4 app.                                                                         |
+| **JSON Resume** (`.json`)                    | No                    | Files that follow the open [JSON Resume](https://jsonresume.org) standard.                                  |
+| **LinkedIn data export** (`.zip`)            | No                    | Reads your profile, positions, education, skills, languages and certifications.                             |
+| **PDF**                                      | Optional              | Choose local reading or explicitly approve AI reading.                                                      |
+| **Word** (`.docx`)                           | Yes                   | Read by your AI provider.                                                                                   |
 
 A cover letter exported from Interview Helper as JSON imports as a letter, not a resume.
 
@@ -27,7 +28,7 @@ A cover letter exported from Interview Helper as JSON imports as a letter, not a
 
 ## Import a file
 
-On the import page, **Resume language** lets you choose the imported document's language before saving. Leave it at **Default** to keep a Interview Helper JSON file's own language. Formats without a stored language use your interface language. An explicit choice changes generated headings, date words and text direction; it does not translate imported content. PDF and Word review also lets you change this choice before **Create resume**. Choosing **Default** there uses your current interface language, even if you chose another language earlier. Your source file and existing resumes remain unchanged.
+On the import page, **Resume language** lets you choose the imported document's language before saving. Leave it at **Default** to keep the language of an Interview Helper JSON or JSON-LD file. Formats without a stored language use your interface language. An explicit choice changes generated headings, date words and text direction; it does not translate imported content. PDF and Word review also lets you change this choice before **Create resume**. Choosing **Default** there uses your current interface language, even if you chose another language earlier. Your source file and existing resumes remain unchanged.
 
 <Steps>
   <Step title="Open the import">

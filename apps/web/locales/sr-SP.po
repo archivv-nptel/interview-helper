@@ -4614,6 +4614,10 @@ msgstr "Саветник за каријеру"
 msgid "Career coach (your key)"
 msgstr "Каријерни саветник (ваш кључ)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "Овај прегледач не подржава диктирање, а
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "Овај прегледач није могао да сачува копију за опоравак. Сачекајте да се чување заврши пре изласка."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "Ово потврђује да адреса припада вама, чиме се чува безбедност вашег налога."
@@ -21714,6 +21722,10 @@ msgstr "Враћено из архиве: {unarchived} од {0}."
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "Враћено из архиве: {unarchived} од {0}. Освежи страницу и поново покушај да вратиш документе који су остали у архиви."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

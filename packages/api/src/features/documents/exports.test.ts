@@ -3,6 +3,7 @@ import { call } from "@orpc/server";
 import { unzipSync, strFromU8 } from "fflate";
 import { copyCoverLetterStyle, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
 import { coverLetterSchema } from "@reactive-resume/schema/cover-letter/data";
+import { parseCareerGraph } from "@reactive-resume/schema/resume/career-graph";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 import { sampleResumeData } from "@reactive-resume/schema/resume/sample";
 
@@ -39,6 +40,23 @@ it("exports saved data as round-trippable JSON, readable Markdown and a Word doc
 	if (!xml) throw new Error("Missing Word document");
 	expect(strFromU8(xml)).toContain("Ada Lovelace");
 	expect(getResume).toHaveBeenCalledWith({ id: "resume-1", userId: "owner" });
+});
+
+it("exports the owner's full JSON-LD backup only for resumes", async () => {
+	const resHeaders = new Headers();
+	const result = await call(
+		documentExports.resume,
+		{ id: "resume-1", format: "jsonld" },
+		{ context: { ...context, resHeaders } },
+	);
+	expect(getResume).toHaveBeenCalledWith({ id: "resume-1", userId: "owner" });
+	expect(resHeaders.get("Cache-Control")).toBe("private, no-store");
+	expect(result.body.type).toBe("application/ld+json");
+	expect(result.headers["content-disposition"]).toBe('attachment; filename="Ada-Lovelace-Resume.jsonld"');
+	expect(parseCareerGraph(JSON.parse(await result.body.text())).basics.name).toBe("Ada Lovelace");
+	expect(documentExports.letter["~orpc"].inputSchema?.safeParse({ id: "letter-1", format: "jsonld" }).success).toBe(
+		false,
+	);
 });
 
 it("keeps editor list markers in the Word export used by API and native clients", async () => {

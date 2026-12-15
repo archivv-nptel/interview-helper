@@ -3,13 +3,14 @@ import { Directory, File, Paths } from "expo-file-system";
 import { shareAsync } from "expo-sharing";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown, htmlToMarkdown } from "@reactive-resume/resume/markdown";
+import { CAREER_GRAPH_MIME, serializeCareerGraph } from "@reactive-resume/schema/resume/career-graph";
 import { sanitizeFileName } from "@reactive-resume/utils/file";
 import { generateId, fnv1a } from "@reactive-resume/utils/string";
 import { letterBackup } from "./export-model";
 import { createFileIn } from "@/data/save-file";
 import { pageRenderer } from "@/render/page-renderer";
 
-export type ExportFormat = "pdf" | "docx" | "md" | "json" | "odt";
+export type ExportFormat = "pdf" | "docx" | "md" | "json" | "jsonld" | "odt";
 type Resume = RouterOutput["resume"]["getById"];
 type Letter = RouterOutput["coverLetters"]["getById"];
 export async function prepareExport(
@@ -33,6 +34,8 @@ export async function prepareExport(
 		});
 		if (result.stale) throw new Error("The page is out of date. Try again.");
 		new File(result.pdfFile).copy(file);
+	} else if (format === "jsonld" && "data" in document) {
+		file.write(serializeCareerGraph(document.data));
 	} else if (format === "json") {
 		file.write(JSON.stringify("data" in document ? document.data : letterBackup(document), null, 2));
 	} else if (format === "md") {
@@ -49,14 +52,19 @@ export async function prepareExport(
 export function deliverExport(file: File, save: boolean) {
 	return deliverExports([file], save);
 }
+const exportMime = (file: File) => (file.name.endsWith(".jsonld") ? CAREER_GRAPH_MIME : file.type);
+
 export async function deliverExports(files: File[], save: boolean) {
 	if (save) {
 		const directory = await Directory.pickDirectoryAsync();
 		for (const file of files) {
-			const destination = createFileIn(directory, file.name, file.type || null);
+			const destination = createFileIn(directory, file.name, exportMime(file) || null);
 			file.copy(destination);
 		}
 	} else {
-		for (const file of files) await shareAsync(file.uri, file.type ? { mimeType: file.type } : {});
+		for (const file of files) {
+			const mimeType = exportMime(file);
+			await shareAsync(file.uri, mimeType ? { mimeType } : {});
+		}
 	}
 }

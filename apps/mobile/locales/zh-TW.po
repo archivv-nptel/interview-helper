@@ -1519,6 +1519,10 @@ msgstr "擷取不會使用 AI。儲存前請檢查每個欄位。"
 msgid "Career"
 msgstr "職涯"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "證照"
@@ -3857,6 +3861,10 @@ msgstr "求職"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON 備份"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

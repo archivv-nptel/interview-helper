@@ -14,6 +14,7 @@ import {
 	withLinkTargets,
 	type ImportReview,
 } from "@reactive-resume/import/review";
+import { CAREER_GRAPH_MIME, parseCareerGraph } from "@reactive-resume/schema/resume/career-graph";
 import { isQueueBundle, restoreQueued, type QueueBundle } from "./backup";
 import { dataClient } from "./client";
 import { ensureApproved, type Connection } from "./consent";
@@ -76,6 +77,7 @@ const jsonResumeKeys = [
 	"projects",
 ];
 export function parseResumeFileJSON(value: unknown): ResumeData {
+	if (value && typeof value === "object" && "@graph" in value) return parseCareerGraph(value);
 	if (value && typeof value === "object" && "data" in value && !("sections" in value))
 		return parseResumeFileJSON(value.data);
 	if (!value || typeof value !== "object") throw new Error(t`Invalid resume JSON.`);
@@ -108,7 +110,12 @@ export async function readImportFile(file: DocumentPickerAsset, options: ImportO
 		let partial = false;
 		let lines: string[] | undefined;
 		let aiOperationIds: string[] = [];
-		if (extension === "json" || file.mimeType === "application/json") {
+		if (
+			extension === "json" ||
+			extension === "jsonld" ||
+			file.mimeType === "application/json" ||
+			file.mimeType === CAREER_GRAPH_MIME
+		) {
 			const value: unknown = JSON.parse(await source.text());
 			check();
 			if (isQueueBundle(value)) {

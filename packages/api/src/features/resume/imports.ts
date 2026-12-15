@@ -49,14 +49,14 @@ export const importResumeFile = protectedProcedure
 		path: "/resumes/file-imports",
 		tags: ["Resumes"],
 		operationId: "importResumeFile",
-		summary: "Import a PDF, resume JSON or LinkedIn archive",
+		summary: "Import a PDF, resume JSON, JSON-LD career graph or LinkedIn archive",
 		description:
-			"Multipart form with file and format fields. PDF imports read the text layer without AI. For AI-assisted PDF and Word imports, use the AI parsing endpoints then create a resume import.",
+			"Multipart form with file and format fields. JSON_LD accepts Interview Helper career graphs and keeps the original locale unless overridden. PDF imports read the text layer without AI. For AI-assisted PDF and Word imports, use the AI parsing endpoints then create a resume import.",
 	})
 	.input(
 		z.object({
 			file: z.file().max(10 * 1024 * 1024),
-			format: z.enum(["REACTIVE_RESUME", "REACTIVE_RESUME_V4", "JSON_RESUME", "LINKEDIN", "PDF"]),
+			format: z.enum(["REACTIVE_RESUME", "REACTIVE_RESUME_V4", "JSON_RESUME", "JSON_LD", "LINKEDIN", "PDF"]),
 			locale: localeSchema.optional(),
 		}),
 	)
@@ -75,7 +75,10 @@ export const importResumeFile = protectedProcedure
 				data = parseLinkedInExport(new Uint8Array(await input.file.arrayBuffer()));
 			} else {
 				const text = await input.file.text();
-				if (input.format === "JSON_RESUME") {
+				if (input.format === "JSON_LD") {
+					const { parseCareerGraph } = await import("@reactive-resume/schema/resume/career-graph");
+					data = parseCareerGraph(JSON.parse(text));
+				} else if (input.format === "JSON_RESUME") {
 					const { parseJSONResume } = await import("@reactive-resume/import/json-resume");
 					data = parseJSONResume(text);
 				} else if (input.format === "REACTIVE_RESUME_V4") {
@@ -86,9 +89,11 @@ export const importResumeFile = protectedProcedure
 					data = parseReactiveResumeJSON(text);
 				}
 			}
-			const { convertLegacyStylesheet, needsLegacyStyleConversion } =
-				await import("@reactive-resume/pdf/semantic-legacy");
-			if (needsLegacyStyleConversion(data.metadata)) data.metadata.stylesheet = convertLegacyStylesheet(data);
+			if (input.format !== "JSON_LD") {
+				const { convertLegacyStylesheet, needsLegacyStyleConversion } =
+					await import("@reactive-resume/pdf/semantic-legacy");
+				if (needsLegacyStyleConversion(data.metadata)) data.metadata.stylesheet = convertLegacyStylesheet(data);
+			}
 		} catch (error) {
 			throw new ORPCError("BAD_REQUEST", {
 				message: "This file isn't a valid resume in the selected format. Check the format and try again.",
@@ -96,6 +101,7 @@ export const importResumeFile = protectedProcedure
 			});
 		}
 		data.metadata.page.locale =
-			input.locale ?? (input.format === "REACTIVE_RESUME" ? data.metadata.page.locale : context.locale);
+			input.locale ??
+			(input.format === "REACTIVE_RESUME" || input.format === "JSON_LD" ? data.metadata.page.locale : context.locale);
 		return call(crudRouter.import, { data }, { context });
 	});

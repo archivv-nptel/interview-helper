@@ -4614,6 +4614,10 @@ msgstr "職涯教練"
 msgid "Career coach (your key)"
 msgstr "職涯教練（您的金鑰）"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "此瀏覽器無法聽寫，您的 AI 連線也都無法轉錄語音（Op
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "此瀏覽器無法保留復原副本。離開前請等待儲存完成。"
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "這可確認該地址屬於您，以保護您的帳戶安全。"
@@ -21714,6 +21722,10 @@ msgstr "已解除封存 {0} 份文件中的 {unarchived} 份。"
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "已解除封存 {0} 份文件中的 {unarchived} 份。請重新整理後，再試著解除封存其餘文件。"
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

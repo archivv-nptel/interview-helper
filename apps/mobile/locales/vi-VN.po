@@ -1519,6 +1519,10 @@ msgstr "Việc lưu không dùng AI. Hãy xem lại mọi trường trước khi
 msgid "Career"
 msgstr "Sự nghiệp"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Chứng chỉ"
@@ -3857,6 +3861,10 @@ msgstr "Tìm việc"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "Bản sao lưu JSON"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

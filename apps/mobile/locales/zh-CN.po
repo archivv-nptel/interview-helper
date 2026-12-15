@@ -1519,6 +1519,10 @@ msgstr "捕获不使用 AI。保存前请检查每个字段。"
 msgid "Career"
 msgstr "职业"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "证书"
@@ -3857,6 +3861,10 @@ msgstr "求职"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON 备份"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

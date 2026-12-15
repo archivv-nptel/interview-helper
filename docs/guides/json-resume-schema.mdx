@@ -17,6 +17,17 @@ It uses the JSON Schema draft 2020-12 dialect and is served as `application/sche
   This is Interview Helper's own format, not the community [JSON Resume](https://jsonresume.org) format. Interview Helper can import JSON Resume files; see [Importing resumes](/guides/importing-resumes).
 </Note>
 
+## JSON-LD career graph
+
+The **JSON-LD** download (`.jsonld`, `application/ld+json`) includes a local JSON-LD 1.1 context. A processor can expand it offline. The canonical `@graph` contains two nodes in order:
+
+1. A Schema.org `DigitalDocument` with `schemaVersion` set to `contracts.career.profile.json.v1`. Its `mainEntity` points to the person. Its `resumeData` is a JSON-LD `@json` literal containing the complete Interview Helper object described below, including private notes, hidden content, layout and formatting.
+2. A Schema.org `Person` with contact details, profile links, employment roles, education and volunteer affiliations, skills, languages, awards, credentials and creative work. Roles at one employer link to the same organization. Hidden sections and entries stay out of this node. Blank node identifiers apply only within the file.
+
+When mapping to an HR-JSON candidate profile, use `Person` for contact details, `worksFor` for employment history (group roles by employer identifier), `affiliation` with an `EducationalOrganization` for education history, `knowsAbout` for skills and `hasCredential` for certifications. Use the structured dates as supplied. An absent end date can also mean the date is unknown.
+
+For [import](/guides/importing-resumes), keep the original file. Interview Helper validates the context, version, resume data and agreement between the two nodes. An edited profile that conflicts with the backup, a different context or an arbitrary Schema.org profile cannot be restored. The backup covers one resume. It excludes account permissions, request history and other documents.
+
 ## Structure
 
 A resume object has six required top-level properties:

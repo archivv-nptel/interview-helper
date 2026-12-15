@@ -1,5 +1,5 @@
 import type { Resume } from "@/features/resume/builder/draft";
-import type { ExportFormat } from "@/features/resume/export/use-resume-export";
+import type { ExportFormat, ResumeExportFormat } from "@/features/resume/export/use-resume-export";
 import type { IconName } from "@reactive-resume/ui/components/icon";
 import type { ReactNode } from "react";
 import { Radio } from "@base-ui/react/radio";
@@ -26,7 +26,7 @@ import { getReadableErrorMessage } from "@/libs/error-message";
 import { ENTER_CLASS } from "@/libs/motion";
 import { client } from "@/libs/orpc/client";
 
-export type DownloadFormat<Id extends string = ExportFormat> = {
+export type DownloadFormat<Id extends string = ResumeExportFormat> = {
 	id: Id;
 	label: string;
 	/** ".pdf", or what's made ("2 files"). */
@@ -36,7 +36,7 @@ export type DownloadFormat<Id extends string = ExportFormat> = {
 	disabled?: boolean;
 };
 
-export const getExportFormats = (): DownloadFormat[] => [
+export const getExportFormats = (): DownloadFormat<ExportFormat>[] => [
 	{
 		id: "pdf",
 		label: "PDF",
@@ -71,6 +71,20 @@ export const getExportFormats = (): DownloadFormat[] => [
 		extension: ".json",
 		icon: "brackets-curly",
 		description: t`A complete backup. Imports back into Interview Helper.`,
+	},
+];
+
+export const getResumeExportFormats = (withLetter: boolean): DownloadFormat[] => [
+	...getExportFormats(),
+	{
+		id: "jsonld",
+		label: "JSON-LD",
+		extension: ".jsonld",
+		icon: "brackets-curly",
+		disabled: withLetter,
+		description: withLetter
+			? t`Uncheck the cover letter to download JSON-LD.`
+			: t`Career graph and backup. Includes hidden entries and private notes.`,
 	},
 ];
 
@@ -265,17 +279,17 @@ export function DownloadTab({ onReview }: DownloadTabProps) {
 	const issues = useOpenIssueCount();
 	const linkedLetter = useLinkedLetter(resume);
 	const headerId = useId();
-	const [format, setFormat] = useState<ExportFormat>("pdf");
+	const [format, setFormat] = useState<ResumeExportFormat>("pdf");
 	const [withLetter, setWithLetter] = useState(false);
 	const [fileName, setFileName] = useState<string | null>(null);
 	const [state, setState] = useState<DownloadState>("idle");
 
-	const formats = getExportFormats();
+	const formats = getResumeExportFormats(withLetter && !!linkedLetter);
 	const selected = formats.find((option) => option.id === format) ?? (formats[0] as DownloadFormat);
 	const savedName = useResumeFileName(resume);
 	const name = fileName ?? (savedName.saved || savedName.generated);
 
-	const download = async (as: ExportFormat) => {
+	const download = async (as: ResumeExportFormat) => {
 		const extension = formats.find((option) => option.id === as)?.extension ?? ".pdf";
 		const file = `${sanitizeFileName(name) || savedName.generated}${extension}`;
 		const letterId = withLetter ? linkedLetter?.id : undefined;
@@ -283,7 +297,7 @@ export function DownloadTab({ onReview }: DownloadTabProps) {
 		try {
 			const blob = await createExportFile(resume, as);
 			downloadWithAnchor(blob, file);
-			if (letterId) {
+			if (letterId && as !== "jsonld") {
 				const letter = await client.coverLetters.getById({ id: letterId });
 				downloadWithAnchor(await createLetterFile(letter, as), `${letterFileName(letter)}${extension}`);
 				toast.add({ description: t`Downloaded ${file} and the cover letter` });
@@ -323,7 +337,7 @@ export function DownloadTab({ onReview }: DownloadTabProps) {
 				}}
 			/>
 
-			{linkedLetter && (
+			{linkedLetter && format !== "jsonld" && (
 				<div className="flex items-center gap-2.5 text-sm">
 					<Checkbox
 						id={`${headerId}-letter`}

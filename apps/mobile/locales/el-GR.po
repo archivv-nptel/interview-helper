@@ -1519,6 +1519,10 @@ msgstr "Η καταγραφή δεν χρησιμοποιεί AI. Ελέγξτε
 msgid "Career"
 msgstr "Καριέρα"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Πιστοποιήσεις"
@@ -3857,6 +3861,10 @@ msgstr "Αναζήτηση εργασίας"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "Αντίγραφο ασφαλείας JSON"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

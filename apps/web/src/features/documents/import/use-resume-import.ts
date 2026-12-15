@@ -49,7 +49,7 @@ export type ImportReviewStep = Extract<ImportStep, { name: "review" }>;
 function requireImportKind(kind: ImportKind | null, file: File): ImportKind {
 	if (!kind) {
 		// JSON is a supported type: say what's wrong with this JSON, not that the type is.
-		if (file.name.toLowerCase().endsWith(".json"))
+		if (/\.json(ld)?$/i.test(file.name))
 			throw new ImportError(t`This JSON isn't a Interview Helper or JSON Resume file.`);
 		throw new ImportError(
 			t`This file type can't be imported. Use a PDF, Word, Interview Helper or JSON Resume file, or a LinkedIn export (.zip).`,
@@ -183,7 +183,14 @@ export function useResumeImport({ initialFile, openLetter, applicationId, locale
 				});
 				return;
 			}
-			await create(file, resume, owner, aiOperationIds, kind === "reactive-resume-json", attempt);
+			await create(
+				file,
+				resume,
+				owner,
+				aiOperationIds,
+				kind === "reactive-resume-json" || kind === "career-graph",
+				attempt,
+			);
 		} catch (error) {
 			if (current()) fail(file, error);
 		}

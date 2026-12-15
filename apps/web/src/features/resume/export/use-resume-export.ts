@@ -36,6 +36,7 @@ type ExportOptions = {
 };
 
 export type ExportFormat = "pdf" | "docx" | "odt" | "md" | "json";
+export type ResumeExportFormat = ExportFormat | "jsonld";
 
 export { getDefaultFileName, getExportFileName, sanitizeFileName };
 
@@ -46,12 +47,16 @@ const warnLostCharacters = (characters: string[]) =>
 /** Builds one export file. It throws when the file can't be made, so each caller decides how to say so. */
 export async function createExportFile(
 	resume: ExportableResume,
-	format: ExportFormat,
+	format: ResumeExportFormat,
 	target: ResumeExportTarget = "resume",
 	options?: ExportOptions,
 ): Promise<Blob> {
 	if (format === "json") {
 		return new Blob([JSON.stringify(resume.data, null, 2)], { type: "application/json" });
+	}
+	if (format === "jsonld") {
+		const { CAREER_GRAPH_MIME, serializeCareerGraph } = await import("@reactive-resume/schema/resume/career-graph");
+		return new Blob([serializeCareerGraph(resume.data)], { type: CAREER_GRAPH_MIME });
 	}
 
 	const data = getResumeExportData(resume.data, target);

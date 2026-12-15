@@ -16,6 +16,7 @@ export type ImportKind =
 	| "pdf"
 	| "docx"
 	| "linkedin"
+	| "career-graph"
 	| "reactive-resume-json"
 	| "reactive-resume-v4-json"
 	| "json-resume-json"
@@ -32,6 +33,7 @@ const withLegacyStylesConverted = (data: ResumeData): ResumeData =>
 export function detectJsonImportKind(parsed: unknown): ImportKind | null {
 	if (!parsed || typeof parsed !== "object") return null;
 	const data = parsed as Record<string, unknown>;
+	if ("@graph" in data) return "career-graph";
 	// Account archives retain document metadata around the importable resume content.
 	if (data.data && typeof data.data === "object" && !("sections" in data) && !("metadata" in data)) {
 		return detectJsonImportKind(data.data);
@@ -103,7 +105,12 @@ export async function detectImportKind(file: File): Promise<ImportKind | null> {
 
 	// JSON by type, extension or its first character: downloads and drag-outs can arrive without either.
 	const start = new TextDecoder().decode(await file.slice(0, 64).arrayBuffer()).trimStart();
-	if (mime === "application/json" || name.endsWith(".json") || start.startsWith("{")) {
+	if (
+		mime === "application/json" ||
+		mime === "application/ld+json" ||
+		/\.json(ld)?$/.test(name) ||
+		start.startsWith("{")
+	) {
 		try {
 			return detectJsonImportKind(JSON.parse(await file.text()));
 		} catch {
@@ -148,6 +155,18 @@ export async function readResumeFile(
 	},
 ): Promise<ResumeData> {
 	options.signal?.throwIfAborted();
+	if (kind === "career-graph") {
+		const { parseCareerGraph } = await import("@reactive-resume/schema/resume/career-graph");
+		const text = await file.text();
+		options.onRead?.(t`JSON read`);
+		try {
+			return parseCareerGraph(JSON.parse(text));
+		} catch {
+			throw new ImportError(
+				t`This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper.`,
+			);
+		}
+	}
 	if (kind === "reactive-resume-json" || kind === "reactive-resume-v4-json" || kind === "json-resume-json") {
 		const text = await file.text();
 		options.onRead?.(t`JSON read`);

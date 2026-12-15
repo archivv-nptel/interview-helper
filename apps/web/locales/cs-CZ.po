@@ -4614,6 +4614,10 @@ msgstr "Kariérní kouč"
 msgid "Career coach (your key)"
 msgstr "Kariérní kouč (váš klíč)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "Tento prohlížeč neumí diktování a žádné z vašich připojení A
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "Tomuto prohlížeči se nepodařilo uchovat záložní kopii. Počkejte na dokončení ukládání, než odejdete."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "Tím potvrdíte, že adresa patří vám, což váš účet chrání."
@@ -21714,6 +21722,10 @@ msgstr "Z archivu obnoveno {unarchived} z {0} dokumentů."
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "Z archivu obnoveno {unarchived} z {0} dokumentů. Obnovte stránku a zkuste to znovu u dokumentů, které v archivu zůstaly."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"
