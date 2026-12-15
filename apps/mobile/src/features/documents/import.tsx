@@ -103,6 +103,7 @@ function ScopedImportScreen() {
 				type: [
 					"application/pdf",
 					"application/json",
+					"application/ld+json",
 					"application/zip",
 					"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 				],

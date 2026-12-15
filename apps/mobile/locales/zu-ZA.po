@@ -1519,6 +1519,10 @@ msgstr "Capture does not use AI. Review every field before saving."
 msgid "Career"
 msgstr "Career"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Certifications"
@@ -3857,6 +3861,10 @@ msgstr "Job search"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON backup"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

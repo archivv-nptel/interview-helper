@@ -4614,6 +4614,10 @@ msgstr "Career coach"
 msgid "Career coach (your key)"
 msgstr "Career coach (your key)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "This browser can't take dictation, and none of your AI connections can t
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "This confirms the address belongs to you, which keeps your account secure."
@@ -21714,6 +21722,10 @@ msgstr "Unarchived {unarchived} of {0}."
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

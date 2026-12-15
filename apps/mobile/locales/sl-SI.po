@@ -1519,6 +1519,10 @@ msgstr "Zajem ne uporablja AI. Pred shranjevanjem preglejte vsako polje."
 msgid "Career"
 msgstr "Kariera"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Certifikati"
@@ -3857,6 +3861,10 @@ msgstr "Iskanje zaposlitve"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "Varnostna kopija JSON"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

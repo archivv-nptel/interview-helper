@@ -4614,6 +4614,10 @@ msgstr "مدرّب المسار المهني"
 msgid "Career coach (your key)"
 msgstr "المدرّب المهني (مفتاحك)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "لا يستطيع هذا المتصفح الإملاء الصوتي، و
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "تعذّر على هذا المتصفح الاحتفاظ بنسخة استرداد. انتظر حتى ينتهي الحفظ قبل المغادرة."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "يؤكّد هذا أن العنوان يخصّك، مما يحافظ على أمان حسابك."
@@ -21714,6 +21722,10 @@ msgstr "تمت إزالة {unarchived} من أصل {0} من الأرشيف."
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "تمت إزالة {unarchived} من أصل {0} من الأرشيف. حدّث الصفحة ثم أعد المحاولة مع المستندات التي ما زالت في الأرشيف."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

@@ -1,9 +1,9 @@
 ---
 title: "Downloading your resume"
-description: "Download your resume as a PDF in one click, or as Word, OpenDocument, Markdown or JSON from the download menu. Learn which format to use and how to print."
+description: "Download your resume as a PDF in one click, or as Word, OpenDocument, Markdown, JSON or JSON-LD from the download menu. Learn which format to use and how to print."
 ---
 
-When a job application asks for a file, download your resume from the editor. A PDF takes one click. Word, OpenDocument, Markdown and JSON files are one step further, in the download menu.
+When a job application asks for a file, download your resume from the editor. A PDF takes one click. Open the download menu for other formats.
 
 ## Choose a format
 
@@ -14,6 +14,7 @@ When a job application asks for a file, download your resume from the editor. A 
 | **OpenDocument** (`.odt`) | LibreOffice, OpenOffice and other open-source editors. The layout is simplified, like Word.                                                                  |
 | **Markdown** (`.md`)      | Plain text with headings, for pasting into application forms, notes or AI tools. See [Exporting a resume to Markdown](/guides/exporting-resume-to-markdown). |
 | **JSON** (`.json`)        | A complete backup of the resume that you can import back into Interview Helper later.                                                                        |
+| **JSON-LD** (`.jsonld`)   | A complete backup with a [Schema.org career graph](/guides/json-resume-schema#json-ld-career-graph) for tools that read linked data.                         |
 
 If you're unsure, choose PDF. It's the format most employers expect.
 
@@ -51,15 +52,15 @@ The file is named after the full name on your resume, followed by the word for r
     The **File name** field shows the name recruiters will see. Change it if you like; the extension is added for you. Characters that computers don't allow in file names, such as `/` or `:`, are removed as you type.
   </Step>
   <Step title="Download">
-    Select **PDF**, **Word**, **OpenDocument**, **Markdown** or **JSON** to download that format. A message confirms the file name once it is saved.
+    Select **PDF**, **Word**, **OpenDocument**, **Markdown**, **JSON** or **JSON-LD**. A message confirms the file name once it is saved.
   </Step>
 </Steps>
 
 A few things you may see in this menu:
 
 - **Check has _n_ things to review. You can still download.** Check mode found issues on your resume. They never block a download; select **Review** to see them first.
-- **Also download the _company_ cover letter** appears when this resume belongs to a job application that has a cover letter. Tick it to get both files at once, in the same format.
-- If a Word, OpenDocument, Markdown or JSON file can't be made, a message says so. Select **Try again**, or **Download PDF instead**.
+- **Also download the _company_ cover letter** appears when this resume belongs to a job application that has a cover letter. Tick it to get both files at once, in the same format. Leave it unchecked for JSON-LD, which is available for resumes only.
+- If a Word, OpenDocument, Markdown, JSON or JSON-LD file can't be made, a message says so. Select **Try again**, or **Download PDF instead**.
 
 ## What each file contains
 
@@ -70,10 +71,11 @@ JSON preserves their original formatting for reimport. Markdown keeps the text w
 - **Word** keeps your content, headings and lists in an editable document. Visual details such as columns, colors and icons are simplified, your photo isn't included, and hidden content is left out. Entries follow your **Row order** setting, but not the header layouts or accents; see [Changing how entries look](/guides/changing-how-entries-look).
 - **OpenDocument** keeps your content in an editable, simplified document saved as the open `.odt` standard for LibreOffice, OpenOffice and other open-source editors. It follows **Row order** without the entry header layouts or accents. Your photo isn't included.
 - **Markdown** keeps headings, lists, links, bold and italic text. It leaves out hidden content and all visual design.
-- **JSON** keeps everything: every section and entry, hidden ones included, your design settings and your private notes. To restore it, select **Import** on Documents and choose the file. Importing creates a new resume; it doesn't overwrite one.
+- **JSON** keeps everything: every section and entry, hidden ones included, your design settings and your private notes.
+- **JSON-LD** adds a machine-readable profile to the same backup. On mobile, choose **JSON-LD** under **Other formats**. Both apps create the file on your device. To restore either backup, select **Import** on Documents and choose the file. Importing creates a new resume; it doesn't overwrite one.
 
 <Warning>
-  A JSON file includes your private notes and hidden entries. Treat it as a backup for yourself, not a file to send to
+  JSON and JSON-LD files include your private notes and hidden entries. Keep these backups private. Use PDF for
   employers.
 </Warning>
 
@@ -107,8 +109,8 @@ the public-link password, even when visitor downloads are disabled.
 ## Export from the native app
 
 Select **Download** in the editor to open **Download & history**, then choose **File format** and review **File name**.
-For PDF, select **Share PDF**; the system share sheet lets you send the file or save it to a storage provider. Other
-formats and linked cover letters need a connection. A local PDF can be made offline if its fonts and images are
+For PDF, select **Share PDF**; the system share sheet lets you send the file or save it to a storage provider.
+JSON and JSON-LD backups work offline. A local PDF can be made offline if its fonts and images are
 already cached. **Share** is a separate editor mode for publishing a web page.
 
 <Note>

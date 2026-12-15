@@ -1519,6 +1519,10 @@ msgstr "Die Erfassung nutzt keine KI. Prüfen Sie jedes Feld, bevor Sie speicher
 msgid "Career"
 msgstr "Karriere"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Zertifizierungen"
@@ -3857,6 +3861,10 @@ msgstr "Stellensuche"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON-Sicherung"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

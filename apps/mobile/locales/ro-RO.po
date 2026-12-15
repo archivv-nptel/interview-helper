@@ -1519,6 +1519,10 @@ msgstr "Capturarea nu folosește AI. Revizuiți fiecare câmp înainte de salvar
 msgid "Career"
 msgstr "Carieră"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Certificări"
@@ -3857,6 +3861,10 @@ msgstr "Căutare de locuri de muncă"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "Copie de rezervă JSON"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

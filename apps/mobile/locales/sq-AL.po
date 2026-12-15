@@ -1519,6 +1519,10 @@ msgstr "Kapja nuk përdor IA. Shqyrto çdo fushë përpara se të ruash."
 msgid "Career"
 msgstr "Karriera"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Certifikime"
@@ -3857,6 +3861,10 @@ msgstr "Kërkimi për punë"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "Kopje rezervë JSON"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

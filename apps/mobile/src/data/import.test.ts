@@ -31,6 +31,7 @@ jest.mock("expo-file-system", () => ({
 		}
 	},
 }));
+import { serializeCareerGraph } from "@reactive-resume/schema/resume/career-graph";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 import {
 	readImportFile,
@@ -54,6 +55,16 @@ test("JSON review precedes creation; language and source file survive", async ()
 	expect(parseResumeFileJSON({ data: defaultResumeData }).metadata.page.locale).toBe(
 		defaultResumeData.metadata.page.locale,
 	);
+});
+test("reviews a JSON-LD career graph locally with the original language and private data", async () => {
+	const file = { uri: "file://graph", name: "resume.jsonld", lastModified: 0 };
+	const data = structuredClone(defaultResumeData);
+	data.metadata.page.locale = "es-ES";
+	data.metadata.notes = "Private";
+	mockFiles.set(file.uri, serializeCareerGraph(data));
+	const preview = await readImportFile(file, { signal: new AbortController().signal, ai: true });
+	expect(preview).toMatchObject({ kind: "resume", data, language: "es-ES", aiOperationIds: [] });
+	expect(mockParse).not.toHaveBeenCalled();
 });
 test("file consent rejection prevents AI parse and retains source", async () => {
 	const file = { uri: "file://word", name: "resume.docx", lastModified: 0 };

@@ -258,6 +258,7 @@ function fileKind(name: string): { label: string; icon: IconName } {
 	if (extension === "docx" || extension === "doc") return { label: "Word", icon: "file-doc" };
 	if (extension === "zip") return { label: "ZIP", icon: "file-zip" };
 	if (extension === "json") return { label: "JSON", icon: "file-text" };
+	if (extension === "jsonld") return { label: "JSON-LD", icon: "file-text" };
 	return { label: t`File`, icon: "file-text" };
 }
 
@@ -862,7 +863,7 @@ function Formats() {
 		},
 		{
 			name: "Interview Helper",
-			extension: ".json",
+			extension: ".json, .jsonld",
 			note: <Trans>A file exported from this app, version 4 included. Comes in exactly as it is.</Trans>,
 		},
 		{

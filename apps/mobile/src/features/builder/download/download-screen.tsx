@@ -49,10 +49,10 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
 	const focused = useIsFocused();
-	// Offline, only PDF and JSON are made on the device (storyboard flows: `preset=offline`).
+	// PDF and both JSON formats are available offline (storyboard flows: `preset=offline`).
 	const { preset } = useLocalSearchParams<{ preset?: string }>();
 	const offline = useConnectivity().offline || (STORYBOARD && preset === "offline");
-	const needsServer = (id: string) => offline && id !== "pdf" && id !== "json";
+	const needsServer = (id: string) => offline && id !== "pdf" && id !== "json" && id !== "jsonld";
 	const resumeDraft = useResumeStore();
 	const letterDraft = useLetterStore();
 	const generatedName = document
@@ -194,6 +194,15 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 					{ id: "docx", label: t`Word`, reason: t`For portals that ask for it` },
 					{ id: "md", label: textFormatLabel(), reason: t`For pasting into forms` },
 					{ id: "json", label: t`JSON backup`, reason: t`Imports back into Interview Helper` },
+					...(!letter
+						? [
+								{
+									id: "jsonld",
+									label: t`JSON-LD`,
+									reason: t`Career graph and backup. Includes hidden entries and private notes.`,
+								},
+							]
+						: []),
 					...(more ? [{ id: "odt", label: t`OpenDocument`, reason: t`For editable documents` }] : []),
 				] as const
 			).map((item) => (
@@ -202,7 +211,7 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 					title={item.label}
 					secondary={needsServer(item.id) ? t`Connect to make this format.` : item.reason}
 					disabled={needsServer(item.id)}
-					last={item.id === (more ? "odt" : "json")}
+					last={item.id === (more ? "odt" : letter ? "json" : "jsonld")}
 					leading={<Radio selected={format === item.id} interactive={false} />}
 					onPress={() => {
 						if (format !== item.id) {

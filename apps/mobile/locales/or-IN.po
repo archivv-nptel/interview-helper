@@ -1521,6 +1521,10 @@ msgstr "ଧରିବା ପ୍ରକ୍ରିୟା AI ବ୍ୟବହାର କ
 msgid "Career"
 msgstr "କ୍ୟାରିଅର୍"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "ପ୍ରମାଣପତ୍ରଗୁଡିକ"
@@ -3864,6 +3868,10 @@ msgstr "ଚାକିରି ସନ୍ଧାନ"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON ବ୍ୟାକଅପ୍"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

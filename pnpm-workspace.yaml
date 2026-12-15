@@ -57,6 +57,8 @@ catalog:
   vitest: 5.1.2
   "@vitest/coverage-v8": 5.1.2
   pdf-lib: 1.17.1
+  "@types/jsonld": ^1.5.15
+  jsonld: ^9.0.0
 allowBuilds:
   # jest-expo (apps/mobile) pulls it through jest-haste-map; its prebuilt binary needs no build script.
   "@parcel/watcher": false

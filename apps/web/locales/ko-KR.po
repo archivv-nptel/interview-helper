@@ -4614,6 +4614,10 @@ msgstr "커리어 코치"
 msgid "Career coach (your key)"
 msgstr "커리어 코치(내 키 사용)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "이 브라우저는 받아쓰기를 지원하지 않으며, AI 연결 �
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "이 브라우저에서 복구용 사본을 보관할 수 없습니다. 나가기 전에 저장이 끝날 때까지 기다리세요."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "이 주소가 본인 소유임을 확인하여 계정을 안전하게 보호합니다."
@@ -21714,6 +21722,10 @@ msgstr "{0}개 중 {unarchived}개의 보관을 해제했습니다."
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "{0}개 중 {unarchived}개의 보관을 해제했습니다. 새로고침한 뒤 보관함에 남은 서류로 다시 시도하세요."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

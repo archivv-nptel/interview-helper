@@ -4614,6 +4614,10 @@ msgstr "Jurulatih kerjaya"
 msgid "Career coach (your key)"
 msgstr "Jurulatih kerjaya (kunci anda)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "Pelayar ini tidak boleh menerima karangan bersuara, dan tiada sambungan 
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "Pelayar ini tidak dapat menyimpan salinan pemulihan. Tunggu penyimpanan selesai sebelum pergi."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "Ini mengesahkan alamat ini milik anda, yang menjaga keselamatan akaun anda."
@@ -21714,6 +21722,10 @@ msgstr "{unarchived} daripada {0} dokumen dikeluarkan daripada Arkib."
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "{unarchived} daripada {0} dokumen dikeluarkan daripada Arkib. Muat semula dan cuba lagi untuk dokumen yang masih dalam Arkib."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

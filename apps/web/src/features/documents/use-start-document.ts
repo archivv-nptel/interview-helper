@@ -12,7 +12,8 @@ import { toastError } from "@/libs/error-message";
 import { client, orpc } from "@/libs/orpc/client";
 
 /** The files the importer reads: the Import page's picker and first run's "Choose a file". */
-export const IMPORT_ACCEPT = ".pdf,.docx,.json,.zip,application/pdf,application/json,application/zip";
+export const IMPORT_ACCEPT =
+	".pdf,.docx,.json,.jsonld,.zip,application/pdf,application/json,application/ld+json,application/zip";
 
 // One create at a time across every caller: a click repeated, or a dialog reopened, while one is in flight does nothing.
 let starting = false;

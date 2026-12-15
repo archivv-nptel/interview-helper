@@ -12,7 +12,7 @@ import { toast } from "@reactive-resume/ui/components/toast";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { cn } from "@reactive-resume/utils/style";
-import { getExportFormats, useLinkedLetter } from "./download-tab";
+import { getResumeExportFormats, useLinkedLetter } from "./download-tab";
 import { useResumeFileName } from "./file-name";
 import { IconTile, rowGroundClassName } from "@/components/calm/list-row";
 import { createLetterFile, letterFileName } from "@/features/letters/export";
@@ -304,7 +304,7 @@ function FormatRow<Id extends string>({ format, busy, disabled, onHover, onClick
 
 type ResumeDownloadMenuProps = { trigger: ReactElement; onReview: () => void };
 
-/** The resume's Download menu: its five formats, Print, its job's letter as a second file, and Check's count. */
+/** The resume's Download menu: formats, Print, its job's letter as a second file, and Check's count. */
 export function ResumeDownloadMenu({ trigger, onReview }: ResumeDownloadMenuProps) {
 	const resume = useCurrentResume();
 	const count = useOpenIssueCount();
@@ -312,7 +312,7 @@ export function ResumeDownloadMenu({ trigger, onReview }: ResumeDownloadMenuProp
 	const { onPrint } = useResumeExport(resume);
 	const fileName = useResumeFileName(resume);
 	const [withLetter, setWithLetter] = useState(false);
-	const formats = getExportFormats();
+	const formats = getResumeExportFormats(withLetter && !!linkedLetter);
 
 	return (
 		<DownloadMenu
@@ -336,7 +336,7 @@ export function ResumeDownloadMenu({ trigger, onReview }: ResumeDownloadMenuProp
 				const extension = formats.find((option) => option.id === format)?.extension ?? ".pdf";
 				const file = `${name}${extension}`;
 				downloadWithAnchor(await createExportFile(resume, format), file);
-				if (withLetter && linkedLetter) {
+				if (withLetter && linkedLetter && format !== "jsonld") {
 					const letter = await client.coverLetters.getById({ id: linkedLetter.id });
 					downloadWithAnchor(await createLetterFile(letter, format), `${letterFileName(letter)}${extension}`);
 				}

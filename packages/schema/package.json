@@ -28,10 +28,13 @@
 	},
 	"dependencies": {
 		"@reactive-resume/utils": "workspace:*",
+		"es-toolkit": "catalog:",
 		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@reactive-resume/config": "workspace:*",
+		"@types/jsonld": "catalog:",
+		"jsonld": "catalog:",
 		"tsrs": "catalog:",
 		"typescript": "catalog:",
 		"vite-plus": "catalog:"

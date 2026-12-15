@@ -4614,6 +4614,10 @@ msgstr "కెరీర్ కోచ్"
 msgid "Career coach (your key)"
 msgstr "కెరీర్ కోచ్ (మీ కీ)"
 
+#: src/features/resume/share/download-tab.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #. Hero headline, line 4 of 4: A free, open-source / resume builder / and / career manager. Lines 2 and 4 are highlighted: keep each a complete phrase.
 #: src/features/homepage/hero.tsx
 msgid "career manager."
@@ -20701,6 +20705,10 @@ msgstr "ఈ బ్రౌజర్ డిక్టేషన్ తీసుకో
 msgid "This browser could not keep a recovery copy. Wait for saving to finish before leaving."
 msgstr "ఈ బ్రౌజర్ రికవరీ కాపీ ఉంచలేకపోయింది. వెళ్లే ముందు సేవ్ పూర్తయ్యే వరకు ఆగండి."
 
+#: src/features/resume/import/read-file.ts
+msgid "This career graph is invalid or unsupported. Choose an original JSON-LD export from Interview Helper."
+msgstr ""
+
 #: src/features/auth/email-text.ts
 msgid "This confirms the address belongs to you, which keeps your account secure."
 msgstr "ఇది ఈ చిరునామా మీదేనని నిర్ధారిస్తుంది; దీనివల్ల మీ ఖాతా సురక్షితంగా ఉంటుంది."
@@ -21714,6 +21722,10 @@ msgstr "{0} పత్రాల్లో {unarchived} ఆర్కైవ్ న�
 #: src/features/documents/document-actions.tsx
 msgid "Unarchived {unarchived} of {0}. Refresh and retry any that remain in Archive."
 msgstr "{0} పత్రాల్లో {unarchived} ఆర్కైవ్ నుంచి బయటకు తీయబడ్డాయి. పేజీని రిఫ్రెష్ చేసి, ఆర్కైవ్‌లో మిగిలిన పత్రాలను బయటకు తీయడానికి మళ్లీ ప్రయత్నించండి."
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Uncheck the cover letter to download JSON-LD."
+msgstr ""
 
 #: src/features/resume/editor/write/rich-text-editor-field.tsx
 msgid "Underline"

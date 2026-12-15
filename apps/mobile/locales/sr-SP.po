@@ -1519,6 +1519,10 @@ msgstr "Преузимање не користи АИ. Прегледајте с
 msgid "Career"
 msgstr "Каријера"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "Сертификације"
@@ -3857,6 +3861,10 @@ msgstr "Потрага за послом"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON резервна копија"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

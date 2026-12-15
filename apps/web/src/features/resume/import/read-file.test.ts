@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from "vite-plus/test";
 import { i18n } from "@lingui/core";
 import { sampleResumeData } from "@reactive-resume/schema/resume/sample";
-import { detectImportKind, detectJsonImportKind, parseResumeJson } from "./read-file";
+import { createExportFile } from "../export/use-resume-export";
+import { detectImportKind, detectJsonImportKind, parseResumeJson, readResumeFile } from "./read-file";
 
 beforeAll(() => i18n.loadAndActivate({ locale: "en-US", messages: {} }));
 
@@ -32,6 +33,14 @@ describe("detectJsonImportKind", () => {
 
 describe("detectImportKind", () => {
 	const file = (bytes: BlobPart, name: string, type = "") => new File([bytes], name, { type });
+
+	it("opens the browser's JSON-LD download locally, even if renamed to .json", async () => {
+		const blob = await createExportFile({ name: "Resume", slug: "resume", data: sampleResumeData }, "jsonld");
+		expect(blob.type).toBe("application/ld+json");
+		const exported = file(blob, "resume.json", "application/json");
+		expect(await detectImportKind(exported)).toBe("career-graph");
+		expect(await readResumeFile(exported, "career-graph", { aiAvailable: true })).toStrictEqual(sampleResumeData);
+	});
 
 	it("prefers LinkedIn for .zip and Word for other ZIP containers", async () => {
 		const zip = new Uint8Array([0x50, 0x4b, 0x03, 0x04]);

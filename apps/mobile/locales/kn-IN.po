@@ -1519,6 +1519,10 @@ msgstr "ಸೆರೆಹಿಡಿಯುವಿಕೆ AI ಬಳಸುವುದಿ�
 msgid "Career"
 msgstr "ವೃತ್ತಿಜೀವನ"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "ಪ್ರಮಾಣಪತ್ರಗಳು"
@@ -3857,6 +3861,10 @@ msgstr "ಉದ್ಯೋಗ ಹುಡುಕಾಟ"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON ಬ್ಯಾಕಪ್"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

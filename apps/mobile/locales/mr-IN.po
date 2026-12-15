@@ -1519,6 +1519,10 @@ msgstr "कॅप्चर AI वापरत नाही. जतन करण�
 msgid "Career"
 msgstr "करिअर"
 
+#: src/features/builder/download/download-screen.tsx
+msgid "Career graph and backup. Includes hidden entries and private notes."
+msgstr ""
+
 #: src/features/builder/shared/model.ts
 msgid "Certifications"
 msgstr "प्रमाणपत्रे"
@@ -3857,6 +3861,10 @@ msgstr "नोकरी शोध"
 #: src/features/builder/download/download-screen.tsx
 msgid "JSON backup"
 msgstr "JSON बॅकअप"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "JSON-LD"
+msgstr ""
 
 #: src/features/documents/search.tsx
 msgid "Jump to"

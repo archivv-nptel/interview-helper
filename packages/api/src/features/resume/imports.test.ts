@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vite-plus/test";
 import { call } from "@orpc/server";
 import { createResumePdfFile } from "@reactive-resume/pdf/server";
+import { serializeCareerGraph } from "@reactive-resume/schema/resume/career-graph";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 import { sampleResumeData } from "@reactive-resume/schema/resume/sample";
 import { generateId } from "@reactive-resume/utils/string";
@@ -24,6 +25,30 @@ vi.mock("@reactive-resume/db/client", () => ({
 	},
 }));
 const { importResumeFile, previewPdfImport } = await import("./imports");
+
+it("imports an intact JSON-LD file as the caller and rejects a conflicting graph before creation", async () => {
+	create.mockClear();
+	const data = structuredClone(defaultResumeData);
+	data.metadata.page.locale = "de-DE";
+	data.basics.name = "Example";
+	const text = serializeCareerGraph(data);
+	const context = { locale: "en-US" as const, reqHeaders: new Headers() };
+	const upload = (value: string) =>
+		call(
+			importResumeFile,
+			{
+				file: new File([value], "resume.jsonld", { type: "application/ld+json" }),
+				format: "JSON_LD",
+			},
+			{ context },
+		);
+	await upload(text);
+	expect(create).toHaveBeenCalledWith(expect.objectContaining({ userId: "owner", data }));
+	const graph = JSON.parse(text);
+	graph["@graph"][1].name = "Mismatch";
+	await expect(upload(JSON.stringify(graph))).rejects.toMatchObject({ code: "BAD_REQUEST" });
+	expect(create).toHaveBeenCalledTimes(1);
+});
 
 it("previews actual PDF source and annotation targets without creating a resume", async () => {
 	create.mockClear();
