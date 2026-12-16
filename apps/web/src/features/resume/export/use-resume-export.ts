@@ -1,8 +1,8 @@
-import type { ResumeExportTarget } from "@reactive-resume/resume/export-sections";
+import type { ResumeExportTarget, StandardPdfFormat } from "@reactive-resume/resume/export-sections";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import { t } from "@lingui/core/macro";
 import { useState } from "react";
-import { getResumeExportData } from "@reactive-resume/resume/export-sections";
+import { getResumeExportData, isStandardPdf } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { toast } from "@reactive-resume/ui/components/toast";
 import {
@@ -35,7 +35,7 @@ type ExportOptions = {
 	includeCoverLetterHeader?: boolean;
 };
 
-export type ExportFormat = "pdf" | "docx" | "odt" | "md" | "json";
+export type ExportFormat = StandardPdfFormat | "pdf" | "docx" | "odt" | "md" | "json";
 
 export { getDefaultFileName, getExportFileName, sanitizeFileName };
 
@@ -55,6 +55,10 @@ export async function createExportFile(
 	}
 
 	const data = getResumeExportData(resume.data, target);
+	if (isStandardPdf(format)) {
+		const { client } = await import("@/libs/orpc/client");
+		return client.documents.standardPdf({ data, target, format });
+	}
 	if (format === "pdf") {
 		return createResumePdfBlob(data, target === "cover-letter" ? options : undefined, {
 			onLostCharacters: warnLostCharacters,

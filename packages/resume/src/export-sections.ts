@@ -2,6 +2,11 @@ import type { ResumeData } from "@reactive-resume/schema/resume/data";
 
 export type ResumeExportTarget = "resume" | "cover-letter";
 
+export const standardPdfFormats = ["pdfa", "pdfua"] as const;
+export type StandardPdfFormat = (typeof standardPdfFormats)[number];
+export const isStandardPdf = (format: string): format is StandardPdfFormat =>
+	standardPdfFormats.some((id) => id === format);
+
 const isCoverLetterSection = (section: ResumeData["customSections"][number]) => section.type === "cover-letter";
 
 const isVisibleCoverLetterSection = (section: ResumeData["customSections"][number]) =>

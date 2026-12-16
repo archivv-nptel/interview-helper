@@ -43,6 +43,7 @@ const bundledInteropPackages = new Set([
 	"launder",
 	"dayjs",
 	"wink-porter2-stemmer",
+	"woff2-encoder",
 	"pdf-lib",
 	"@pdf-lib/standard-fonts",
 	"@pdf-lib/upng",

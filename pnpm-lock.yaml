@@ -327,6 +327,9 @@ catalogs:
     vite-plus:
       specifier: 1.8.0
       version: 1.8.0
+    woff2-encoder:
+      specifier: 2.0.0
+      version: 2.0.0
     wrangler:
       specifier: ^4.169.1
       version: 4.169.1
@@ -1839,6 +1842,9 @@ importers:
       react-reconciler:
         specifier: 0.34.0
         version: 0.34.0(react@19.3.1)
+      woff2-encoder:
+        specifier: 'catalog:'
+        version: 2.0.0
     devDependencies:
       '@napi-rs/canvas':
         specifier: 1.2.1
@@ -12803,6 +12809,10 @@ packages:
 
   wink-porter2-stemmer@2.0.1:
     resolution: {integrity: sha512-0g+RkkqhRXFmSpJQStVXW5N/WsshWpJXsoDRW7DwVkGI2uDT6IBCoq3xdH5p6IHLaC6ygk7RWUsUx4alKxoagQ==}
+
+  woff2-encoder@2.0.0:
+    resolution: {integrity: sha512-wH1rcskczCP5+BJABM88aM3hoEX1VUW6U+Ksx/7bmXvctWGqF+O/YQdC6vWQ7lJS7ny21a0MkAqcZyOP2O8CAg==}
+    engines: {node: '>= 18.x'}
 
   workerd@1.20261127.1:
     resolution: {integrity: sha512-0iiH4PRpbGnXCh9MWYczOWciw6d0ddFZ1W/I/W8qCRS2oZSNv6swptZ/n1U5pJRyrYaO9Eh6oo3Kc7+iPix4hg==}
@@ -26760,6 +26770,8 @@ snapshots:
   wildcard-match@5.1.6: {}
 
   wink-porter2-stemmer@2.0.1: {}
+
+  woff2-encoder@2.0.0: {}
 
   workerd@1.20261127.1:
     optionalDependencies:

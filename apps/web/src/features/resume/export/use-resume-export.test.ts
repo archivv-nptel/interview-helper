@@ -4,6 +4,24 @@ import { copyCoverLetterStyle, createCoverLetterResumeData } from "@reactive-res
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 
 vi.mock("./pdf-document", () => ({ createResumePdfBlob: vi.fn() }));
+const standardPdf = vi.hoisted(() => vi.fn());
+vi.mock("@/libs/orpc/client", () => ({ client: { documents: { standardPdf } } }));
+
+it.each(["pdfa", "pdfua"] as const)(
+	"requests an explicit %s file without falling back to plain PDF",
+	async (format) => {
+		const data = structuredClone(defaultResumeData);
+		data.basics.name = "Unsaved example";
+		const file = new Blob(["%PDF"], { type: "application/pdf" });
+		standardPdf.mockResolvedValueOnce(file);
+		const resume = { name: "Resume", slug: "", data };
+		expect(await createExportFile(resume, format)).toBe(file);
+		expect(standardPdf).toHaveBeenLastCalledWith({ data, format, target: "resume" });
+		standardPdf.mockRejectedValueOnce(new Error("Unavailable"));
+		await expect(createExportFile(resume, format)).rejects.toThrow("Unavailable");
+	},
+);
+
 const { createExportFile } = await import("./use-resume-export");
 
 it.each(["docx", "odt"] as const)(

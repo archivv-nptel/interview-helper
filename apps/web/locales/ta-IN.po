@@ -9209,6 +9209,10 @@ msgid "For LibreOffice and other open editors. Simpler layout."
 msgstr "LibreOffice மற்றும் பிற திறந்த எடிட்டர்களுக்கு. எளிமையான தளவமைப்பு."
 
 #: src/features/resume/share/download-tab.tsx
+msgid "For long-term storage. Uses the server’s PDF service."
+msgstr ""
+
+#: src/features/resume/share/download-tab.tsx
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Word கேட்கும் போர்டல்கள் மற்றும் பணியமர்த்துபவர்களுக்கு. எளிமையான தளவமைப்பு."
 
@@ -19590,6 +19594,10 @@ msgstr "T"
 #: src/features/applications/components/list-view.tsx
 msgid "Tag"
 msgstr "குறிச்சொல்"
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Tagged for screen readers. Uses the server’s PDF service."
+msgstr ""
 
 #: src/dialogs/resume/index.tsx
 #: src/features/applications/components/application-detail-sheet.tsx

@@ -18,7 +18,7 @@ import {
 	DownloadActions,
 	FileNameField,
 	FormatRadioGroup,
-	getExportFormats,
+	useExportFormats,
 } from "@/features/resume/share/download-tab";
 import { HistoryPanel, HistoryTimeline, HistoryVersionBar } from "@/features/resume/share/history-tab";
 import { getOrpcErrorMessage, getReadableErrorMessage } from "@/libs/error-message";
@@ -50,7 +50,7 @@ function useLetterFormats(letter: Letter | null): DownloadFormat<LetterFormat>[]
 	const { data: resumes } = useQuery(orpc.resume.list.queryOptions({ input: {} }));
 	const resumeId = letter?.sourceResumeId;
 	const resumeName = resumes?.find((item) => item.id === resumeId)?.name ?? t`your resume`;
-	const [pdf, ...others] = getExportFormats();
+	const [pdf, ...others] = useExportFormats();
 	return [
 		...(pdf ? [pdf] : []),
 		...(resumeId

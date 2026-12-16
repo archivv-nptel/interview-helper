@@ -9209,6 +9209,10 @@ msgid "For LibreOffice and other open editors. Simpler layout."
 msgstr "Для LibreOffice та інших відкритих редакторів. Простіший макет."
 
 #: src/features/resume/share/download-tab.tsx
+msgid "For long-term storage. Uses the server’s PDF service."
+msgstr ""
+
+#: src/features/resume/share/download-tab.tsx
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Для порталів і рекрутерів, які просять Word. Простіший макет."
 
@@ -19590,6 +19594,10 @@ msgstr "З"
 #: src/features/applications/components/list-view.tsx
 msgid "Tag"
 msgstr "Тег"
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Tagged for screen readers. Uses the server’s PDF service."
+msgstr ""
 
 #: src/dialogs/resume/index.tsx
 #: src/features/applications/components/application-detail-sheet.tsx

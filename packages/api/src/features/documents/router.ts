@@ -1,7 +1,12 @@
+import { ORPCError } from "@orpc/server";
 import z from "zod";
+import { env } from "@reactive-resume/env/server";
+import { getResumeExportData, standardPdfFormats } from "@reactive-resume/resume/export-sections";
+import { writableResumeDataSchema } from "@reactive-resume/schema/resume/write";
+import { getExportFileName } from "@reactive-resume/utils/file";
 import { protectedProcedure } from "../../context";
 import { documentsDto } from "../../dto/documents";
-import { resumeMutationRateLimit } from "../../middleware/rate-limit";
+import { pdfRenderRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { suggestDuplicateName } from "./naming";
 import { documentsService } from "./service";
 
@@ -22,6 +27,48 @@ const route = (
 
 /** Resumes and saved cover letters as one library: list, rename, tag, lock, link, Archive, Trash and Copy for a job. */
 export const documentsRouter = {
+	standardPdf: protectedProcedure
+		.route(
+			route(
+				"POST",
+				"/documents/standard-pdf",
+				"renderStandardPdf",
+				"Download a PDF/A-2b or PDF/UA file",
+				"Renders resume data or a composed cover letter through this instance's R01 service. Check standardPdfExports in the feature flags first. No document is saved.",
+			),
+		)
+		.input(
+			z.object({
+				data: writableResumeDataSchema,
+				target: z.enum(["resume", "cover-letter"]),
+				format: z.enum(standardPdfFormats),
+			}),
+		)
+		.output(z.file().mime("application/pdf"))
+		.use(pdfRenderRateLimit)
+		.handler(async ({ input, context, signal }) => {
+			context.resHeaders?.set("Cache-Control", "private, no-store");
+			if (!env.R01_GOTENBERG_URL)
+				throw new ORPCError("SERVICE_UNAVAILABLE", { message: "Standard PDF exports are disabled." });
+			const data = getResumeExportData(input.data, input.target);
+			const filename = `${getExportFileName({ name: "", slug: "", data }, input.target)}.pdf`;
+			try {
+				const { createStandardPdfFile } = await import("@reactive-resume/pdf/server");
+				return await createStandardPdfFile({
+					data,
+					filename,
+					format: input.format,
+					gateway: env.R01_GOTENBERG_URL,
+					uploadOrigin: env.APP_URL,
+					renderOptions: { includeCoverLetterHeader: input.target === "cover-letter" },
+					signal,
+				});
+			} catch {
+				// Upstream errors can include the markup, image URLs and other personal information.
+				throw new ORPCError("BAD_GATEWAY", { message: "Couldn't generate the requested PDF. Try again." });
+			}
+		}),
+
 	purgeExpired: protectedProcedure
 		.route(
 			route(

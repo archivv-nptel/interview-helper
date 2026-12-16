@@ -38,7 +38,8 @@
 		"node-html-parser": "^9.0.7",
 		"pdf-lib": "catalog:",
 		"react": "catalog:",
-		"react-reconciler": "0.34.0"
+		"react-reconciler": "0.34.0",
+		"woff2-encoder": "catalog:"
 	},
 	"devDependencies": {
 		"@napi-rs/canvas": "1.2.1",

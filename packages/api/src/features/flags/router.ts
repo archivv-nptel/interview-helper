@@ -15,6 +15,7 @@ export type FeatureFlags = {
 	customDomains?: boolean;
 	olacvSuggestion?: boolean;
 	fontMirrorUrl?: string | undefined;
+	standardPdfExports?: boolean | undefined;
 };
 
 // Mirrors isSmtpEnabled() in packages/email/src/transport.ts (kept local to avoid an api -> email dependency).
@@ -35,6 +36,7 @@ export const flagsRouter = {
 		.input(z.object({}).optional())
 		.output(
 			z.object({
+				standardPdfExports: z.boolean().optional().describe("Whether PDF/A-2b and PDF/UA downloads are enabled."),
 				fontMirrorUrl: z
 					.string()
 					.optional()
@@ -62,6 +64,7 @@ export const flagsRouter = {
 			}),
 		)
 		.handler(() => ({
+			standardPdfExports: Boolean(env.R01_GOTENBERG_URL),
 			fontMirrorUrl: env.FONT_MIRROR_URL,
 			disableSignups: env.FLAG_DISABLE_SIGNUPS,
 			disableEmailAuth: env.FLAG_DISABLE_EMAIL_AUTH,

@@ -82941,6 +82941,111 @@
 				]
 			}
 		},
+		"/documents/standard-pdf": {
+			"post": {
+				"operationId": "renderStandardPdf",
+				"summary": "Download a PDF/A-2b or PDF/UA file",
+				"description": "Renders resume data or a composed cover letter through this instance's R01 service. Check standardPdfExports in the feature flags first. No document is saved. Requires authentication.",
+				"tags": [
+					"Documents"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"data": {
+										"$ref": "#/components/schemas/ResumeData"
+									},
+									"target": {
+										"enum": [
+											"resume",
+											"cover-letter"
+										],
+										"type": "string"
+									},
+									"format": {
+										"enum": [
+											"pdfa",
+											"pdfua"
+										],
+										"type": "string"
+									}
+								},
+								"required": [
+									"target",
+									"format"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/pdf": {
+								"schema": {
+									"type": "string",
+									"contentMediaType": "application/pdf"
+								}
+							}
+						}
+					},
+					"default": {
+						"description": "Structured API error. See status and code; do not branch on message text.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"defined",
+										"code",
+										"status",
+										"message"
+									],
+									"properties": {
+										"defined": {
+											"type": "boolean"
+										},
+										"code": {
+											"type": "string"
+										},
+										"status": {
+											"type": "integer"
+										},
+										"message": {
+											"type": "string"
+										},
+										"data": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"security": [
+					{
+						"apiKey": []
+					},
+					{
+						"bearerAuth": []
+					},
+					{
+						"cookieAuth": []
+					}
+				],
+				"x-codeSamples": [
+					{
+						"lang": "bash",
+						"label": "cURL",
+						"source": "curl --request POST \"http://localhost:8080/api/openapi/documents/standard-pdf\" --header \"x-api-key: <api-key>\" --header \"Content-Type: application/json\" --data '{\n  \"target\": \"resume\",\n  \"format\": \"pdfa\"\n}'"
+					}
+				]
+			}
+		},
 		"/documents/trash/expired": {
 			"delete": {
 				"operationId": "purgeExpiredDocuments",
@@ -96051,6 +96156,10 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"standardPdfExports": {
+											"type": "boolean",
+											"description": "Whether PDF/A-2b and PDF/UA downloads are enabled."
+										},
 										"fontMirrorUrl": {
 											"type": "string",
 											"description": "Operator-configured mirror for catalog font requests in current clients; older mobile apps ignore it."
