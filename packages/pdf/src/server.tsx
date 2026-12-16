@@ -1,5 +1,6 @@
 import type { ResumeRenderOptions } from "./context";
 import type { FormeEngine } from "./forme/render";
+import type { StandardPdfOptions } from "./html/standard-pdf";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import type { Template } from "@reactive-resume/schema/templates";
 import { readFile } from "node:fs/promises";
@@ -28,18 +29,27 @@ export type CreateResumePdfFileOptions = {
 // of each layout pass, so whole CJK faces cost seconds and hundreds of megabytes per export. If harfbuzz can't
 // load, fonts go whole as before.
 let engine: Promise<FormeEngine> | undefined;
+let subsetter: ReturnType<typeof createFontSubsetter> | undefined;
+async function loadSubsetter() {
+	// The production bundle carries the WASM beside the server. Dev and tests use the package.
+	const wasm = await readFile(new URL("./wasm/harfbuzz-subset.wasm", import.meta.url)).catch(() =>
+		readFile(fileURLToPath(import.meta.resolve("harfbuzzjs/dist/harfbuzz-subset.wasm"))),
+	);
+	return createFontSubsetter(wasm);
+}
+
+export async function createStandardPdfFile(input: StandardPdfOptions) {
+	const { renderStandardPdf } = await import("./html/standard-pdf");
+	return renderStandardPdf(input, await (subsetter ??= loadSubsetter()));
+}
+
 async function createEngine(): Promise<FormeEngine> {
 	// Workers can't compile WebAssembly from bytes, so there fonts still go whole.
 	if (process.env.CLOUDFLARE === "1") return forme;
 	try {
-		// A built server carries the file beside its bundle (a Vercel Function has no node_modules entry for a file
-		// that is only read). From source, and in tests, it comes from the package.
-		const wasm = await readFile(new URL("./wasm/harfbuzz-subset.wasm", import.meta.url)).catch(() =>
-			readFile(fileURLToPath(import.meta.resolve("harfbuzzjs/dist/harfbuzz-subset.wasm"))),
-		);
 		return {
 			renderSerializedDocWithLayout: forme.renderSerializedDocWithLayout,
-			prepareFont: createFontPreparer(await createFontSubsetter(wasm)),
+			prepareFont: createFontPreparer(await (subsetter ??= loadSubsetter())),
 		};
 	} catch (error) {
 		console.warn("[pdf] Font subsetting is unavailable; PDFs render from whole fonts.", {

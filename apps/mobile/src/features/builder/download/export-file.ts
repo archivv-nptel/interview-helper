@@ -1,15 +1,18 @@
 import type { RouterOutput } from "@/api/client";
 import { Directory, File, Paths } from "expo-file-system";
 import { shareAsync } from "expo-sharing";
-import { getResumeExportData } from "@reactive-resume/resume/export-sections";
+import { composeCoverLetter, createCoverLetterResumeData } from "@reactive-resume/resume/cover-letter";
+import { getResumeExportData, isStandardPdf, type StandardPdfFormat } from "@reactive-resume/resume/export-sections";
 import { buildMarkdown, htmlToMarkdown } from "@reactive-resume/resume/markdown";
 import { sanitizeFileName } from "@reactive-resume/utils/file";
 import { generateId, fnv1a } from "@reactive-resume/utils/string";
 import { letterBackup } from "./export-model";
+import { rest } from "@/api/client";
+import { getAccountScope } from "@/auth/session";
 import { createFileIn } from "@/data/save-file";
 import { pageRenderer } from "@/render/page-renderer";
 
-export type ExportFormat = "pdf" | "docx" | "md" | "json" | "odt";
+export type ExportFormat = StandardPdfFormat | "pdf" | "docx" | "md" | "json" | "odt";
 type Resume = RouterOutput["resume"]["getById"];
 type Letter = RouterOutput["coverLetters"]["getById"];
 export async function prepareExport(
@@ -20,8 +23,40 @@ export async function prepareExport(
 ) {
 	const directory = new Directory(Paths.cache, "document-exports", generateId());
 	directory.create({ intermediates: true });
-	const file = new File(directory, `${sanitizeFileName(name).slice(0, 120) || "Document"}.${format}`);
-	if (format === "pdf") {
+	const extension = isStandardPdf(format) ? "pdf" : format;
+	const file = new File(directory, `${sanitizeFileName(name).slice(0, 120) || "Document"}.${extension}`);
+	if (isStandardPdf(format)) {
+		try {
+			const scope = getAccountScope();
+			if (!scope) throw new Error("Sign in again.");
+			const target = "data" in document ? "resume" : "cover-letter";
+			const data =
+				"data" in document
+					? document.data
+					: createCoverLetterResumeData({
+							...document,
+							...composeCoverLetter(
+								document,
+								await (await import("@/render/letter-words")).letterWords(document.style.metadata.page.locale),
+							),
+						});
+			const response = await rest(
+				"/documents/standard-pdf",
+				{
+					method: "POST",
+					headers: { "content-type": "application/json" },
+					body: JSON.stringify({ data: getResumeExportData(data, target), target, format }),
+				},
+				scope,
+			);
+			if (!response.ok || !response.headers.get("content-type")?.startsWith("application/pdf"))
+				throw new Error("PDF export failed");
+			file.write(new Uint8Array(await response.arrayBuffer()));
+		} catch (error) {
+			directory.delete();
+			throw error;
+		}
+	} else if (format === "pdf") {
 		const result = await pageRenderer.render({
 			kind,
 			id: document.id,

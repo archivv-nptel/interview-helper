@@ -7,6 +7,7 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import { t } from "@lingui/core/macro";
 import { Plural, Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
+import { useRouteContext } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { EXPORT_FILE_NAME_MAX_LENGTH } from "@reactive-resume/schema/resume/data";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -36,43 +37,64 @@ export type DownloadFormat<Id extends string = ExportFormat> = {
 	disabled?: boolean;
 };
 
-export const getExportFormats = (): DownloadFormat[] => [
-	{
-		id: "pdf",
-		label: "PDF",
-		extension: ".pdf",
-		icon: "file-pdf",
-		description: t`Looks exactly like the page. For applications and email.`,
-	},
-	{
-		id: "docx",
-		label: "Word",
-		extension: ".docx",
-		icon: "file-doc",
-		description: t`For portals and recruiters that ask for Word. Simpler layout.`,
-	},
-	{
-		id: "odt",
-		label: "OpenDocument",
-		extension: ".odt",
-		icon: "file-text",
-		description: t`For LibreOffice and other open editors. Simpler layout.`,
-	},
-	{
-		id: "md",
-		label: "Markdown",
-		extension: ".md",
-		icon: "text-align-left",
-		description: t`Plain text with headings, to paste into forms and notes.`,
-	},
-	{
-		id: "json",
-		label: "JSON",
-		extension: ".json",
-		icon: "brackets-curly",
-		description: t`A complete backup. Imports back into Interview Helper.`,
-	},
-];
+export function useExportFormats(): DownloadFormat[] {
+	const { flags } = useRouteContext({ strict: false });
+	const formats: DownloadFormat[] = [
+		{
+			id: "pdf",
+			label: "PDF",
+			extension: ".pdf",
+			icon: "file-pdf",
+			description: t`Looks exactly like the page. For applications and email.`,
+		},
+		{
+			id: "docx",
+			label: "Word",
+			extension: ".docx",
+			icon: "file-doc",
+			description: t`For portals and recruiters that ask for Word. Simpler layout.`,
+		},
+		{
+			id: "odt",
+			label: "OpenDocument",
+			extension: ".odt",
+			icon: "file-text",
+			description: t`For LibreOffice and other open editors. Simpler layout.`,
+		},
+		{
+			id: "md",
+			label: "Markdown",
+			extension: ".md",
+			icon: "text-align-left",
+			description: t`Plain text with headings, to paste into forms and notes.`,
+		},
+		{
+			id: "json",
+			label: "JSON",
+			extension: ".json",
+			icon: "brackets-curly",
+			description: t`A complete backup. Imports back into Interview Helper.`,
+		},
+	];
+	if (flags?.standardPdfExports)
+		formats.push(
+			{
+				id: "pdfa",
+				label: "PDF/A-2b",
+				extension: ".pdf",
+				icon: "file-pdf",
+				description: t`For long-term storage. Uses the server’s PDF service.`,
+			},
+			{
+				id: "pdfua",
+				label: "PDF/UA",
+				extension: ".pdf",
+				icon: "file-pdf",
+				description: t`Tagged for screen readers. Uses the server’s PDF service.`,
+			},
+		);
+	return formats;
+}
 
 type FormatRadioGroupProps<Id extends string> = {
 	formats: DownloadFormat<Id>[];
@@ -270,7 +292,7 @@ export function DownloadTab({ onReview }: DownloadTabProps) {
 	const [fileName, setFileName] = useState<string | null>(null);
 	const [state, setState] = useState<DownloadState>("idle");
 
-	const formats = getExportFormats();
+	const formats = useExportFormats();
 	const selected = formats.find((option) => option.id === format) ?? (formats[0] as DownloadFormat);
 	const savedName = useResumeFileName(resume);
 	const name = fileName ?? (savedName.saved || savedName.generated);

@@ -3332,6 +3332,10 @@ msgid "For example, €65,000 a year"
 msgstr "Օրինակ՝ տարեկան 65000 եվրո"
 
 #: src/features/builder/download/download-screen.tsx
+msgid "For long-term storage. Uses the server’s PDF service."
+msgstr ""
+
+#: src/features/builder/download/download-screen.tsx
 msgid "For pasting into forms"
 msgstr "Ձևերի մեջ կպցնելու համար"
 
@@ -7131,6 +7135,10 @@ msgstr "Նշված է «{name}»"
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Tagged {0} applications “{name}”"
 msgstr "Նշված {0} դիմումներ «{name}»"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "Tagged for screen readers. Uses the server’s PDF service."
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/builder/menu/menu-screen.tsx

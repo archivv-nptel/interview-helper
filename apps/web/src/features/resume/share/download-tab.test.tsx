@@ -17,6 +17,7 @@ vi.mock("@/features/resume/builder/draft", () => ({
 	useUpdateResumeData: () => mocks.update,
 }));
 vi.mock("@/features/resume/editor/check/use-check", () => ({ useOpenIssueCount: () => 0 }));
+vi.mock("@tanstack/react-router", () => ({ useRouteContext: () => ({ flags: { standardPdfExports: true } }) }));
 vi.mock("@tanstack/react-query", () => ({ useQuery: () => ({ data: [] }) }));
 vi.mock("@/features/applications/queries", () => ({ applicationsListQueryOptions: () => ({}) }));
 vi.mock("@/features/letters/export", () => ({ createLetterFile: vi.fn(), letterFileName: vi.fn() }));

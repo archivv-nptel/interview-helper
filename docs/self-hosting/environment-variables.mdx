@@ -87,8 +87,13 @@ For DNS, HTTPS, alias routing and the custom-domain provider endpoint, see
 
 | Variable            | Default | Description                                                                                                                                                                                                                                |
 | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `R01_GOTENBERG_URL` | unset   | Private R01 Gotenberg v8 HTTP gateway base URL. Enables free PDF/A-2b and PDF/UA exports on web and mobile. Use HTTPS or loopback HTTP.                                                                                                    |
 | `FONT_MIRROR_URL`   | unset   | Public HTTP(S) base URL for all catalog fonts in current web/mobile clients, server PDFs and public resume pages. No credentials, query or fragment. Takes precedence over `WEB_FONT_BASE_URL`; see [Font mirroring](/self-hosting/fonts). |
 | `WEB_FONT_BASE_URL` | unset   | Absolute HTTP(S) base URL for the five Computer Modern families during server-side PDF rendering, for example `https://fonts.example.com/cm`. No query string or fragment. Unset or empty keeps the original URLs.                         |
+
+Set `R01_GOTENBERG_URL` only for a trusted, isolated service. The server sends a self-contained HTML file with embedded font subsets to `/forms/chromium/convert/html` when a signed-in user chooses one of the two formats. Keep temporary files in memory, deny outbound network access, disable JavaScript and request body logging, and disable storage or caching at the gateway. Install the catalog fonts on the conversion host as well, since LibreOffice can substitute faces during conversion.
+
+Check with `pnpm test:e2e:local --build standard-pdf.spec.ts` against a disposable service. Gotenberg 8.40 produces PDF/UA-1. Use veraPDF on representative files and review reading order manually before relying on accessibility or archival compliance.
 
 For the legacy `WEB_FONT_BASE_URL`, preserve the upstream `font/<family>/<file>.woff` paths below its base URL. Set the variable before the server starts;
 restart or redeploy after changes. No web rebuild is needed for this server-side setting.

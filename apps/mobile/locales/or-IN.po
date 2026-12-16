@@ -3338,6 +3338,10 @@ msgid "For example, €65,000 a year"
 msgstr "ଯେପରି ବାର୍ଷିକ €65,000"
 
 #: src/features/builder/download/download-screen.tsx
+msgid "For long-term storage. Uses the server’s PDF service."
+msgstr ""
+
+#: src/features/builder/download/download-screen.tsx
 msgid "For pasting into forms"
 msgstr "ଫର୍ମରେ ଲଗାଇବାକୁ"
 
@@ -7142,6 +7146,10 @@ msgstr "“{name}” ଟ୍ୟାଗ୍ ଲଗାଗଲା"
 #: src/features/applications/ApplicationsScreen.tsx
 msgid "Tagged {0} applications “{name}”"
 msgstr "{0}ଟି ଆବେଦନରେ “{name}” ଟ୍ୟାଗ୍ ଲଗାଗଲା"
+
+#: src/features/builder/download/download-screen.tsx
+msgid "Tagged for screen readers. Uses the server’s PDF service."
+msgstr ""
 
 #: src/features/applications/ApplicationsScreen.tsx
 #: src/features/builder/menu/menu-screen.tsx

@@ -10,6 +10,9 @@ let mockLocked = false;
 const mockUpdate = jest.fn();
 const mockPrepare = jest.fn(async () => ({}));
 
+jest.mock("@/features/auth/options", () => ({
+	useAuthOptions: () => ({ data: { flags: { standardPdfExports: true } } }),
+}));
 jest.mock("expo-router", () => ({ useIsFocused: () => true, useLocalSearchParams: () => ({}) }));
 jest.mock("@/dev/storyboard/harness", () => ({ STORYBOARD: false }));
 jest.mock("../share/document", () => ({

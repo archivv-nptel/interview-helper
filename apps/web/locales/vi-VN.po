@@ -9209,6 +9209,10 @@ msgid "For LibreOffice and other open editors. Simpler layout."
 msgstr "Cho LibreOffice và các trình soạn thảo mở khác. Bố cục đơn giản hơn."
 
 #: src/features/resume/share/download-tab.tsx
+msgid "For long-term storage. Uses the server’s PDF service."
+msgstr ""
+
+#: src/features/resume/share/download-tab.tsx
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Cho các cổng tuyển dụng và nhà tuyển dụng yêu cầu Word. Bố cục đơn giản hơn."
 
@@ -19590,6 +19594,10 @@ msgstr "T"
 #: src/features/applications/components/list-view.tsx
 msgid "Tag"
 msgstr "Nhãn"
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Tagged for screen readers. Uses the server’s PDF service."
+msgstr ""
 
 #: src/dialogs/resume/index.tsx
 #: src/features/applications/components/application-detail-sheet.tsx

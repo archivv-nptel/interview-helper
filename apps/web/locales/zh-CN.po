@@ -9209,6 +9209,10 @@ msgid "For LibreOffice and other open editors. Simpler layout."
 msgstr "适用于 LibreOffice 及其他开放编辑器。布局更简单。"
 
 #: src/features/resume/share/download-tab.tsx
+msgid "For long-term storage. Uses the server’s PDF service."
+msgstr ""
+
+#: src/features/resume/share/download-tab.tsx
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "适用于要求 Word 的招聘门户和招聘人员。布局更简单。"
 
@@ -19590,6 +19594,10 @@ msgstr "T"
 #: src/features/applications/components/list-view.tsx
 msgid "Tag"
 msgstr "标签"
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Tagged for screen readers. Uses the server’s PDF service."
+msgstr ""
 
 #: src/dialogs/resume/index.tsx
 #: src/features/applications/components/application-detail-sheet.tsx

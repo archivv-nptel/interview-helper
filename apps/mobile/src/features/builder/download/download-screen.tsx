@@ -2,11 +2,13 @@ import { t } from "@lingui/core/macro";
 import { useIsFocused, useLocalSearchParams } from "expo-router";
 import { useRef, useState } from "react";
 import { View } from "react-native";
+import { isStandardPdf } from "@reactive-resume/resume/export-sections";
 import { useBuilderDocument, useDocumentId, useLetterDocument, DocumentState } from "../share/document";
 import { deliverExport, deliverExports, prepareExport, type ExportFormat } from "./export-file";
 import { differsOnlyInFileName, resumeExportName, savedResumeFileName } from "./export-model";
 import { useConnectivity, useLetterStore, useResumeStore, useResume } from "@/data";
 import { STORYBOARD } from "@/dev/storyboard/harness";
+import { useAuthOptions } from "@/features/auth/options";
 import {
 	Button,
 	FooterBar,
@@ -43,6 +45,7 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 	const kind = letter ? "letter" : "resume";
 	const [format, setFormat] = useState<ExportFormat>("pdf");
 	const [more, setMore] = useState(false);
+	const standards = useAuthOptions().data?.flags.standardPdfExports;
 	const [name, setName] = useState<string>();
 	// Each visit to the file name field is one undo step.
 	const fileNameVisit = useRef(0);
@@ -79,7 +82,7 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 		);
 	};
 	const exportFile = async (save: boolean) => {
-		if (!document || busy) return;
+		if (!document || busy || needsServer(format)) return;
 		setBusy(true);
 		setError("");
 		try {
@@ -119,7 +122,13 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 				);
 				await deliverExports([resumeFile, file], save);
 				if (save) showToast({ message: t`Downloaded your resume and this letter` });
-			} else await deliverExport(file, save);
+			} else {
+				try {
+					await deliverExport(file, save);
+				} finally {
+					if (isStandardPdf(format)) file.parentDirectory.delete();
+				}
+			}
 			if (save && focused) haptic("success");
 		} catch {
 			setError(t`Download failed. Try again.`);
@@ -135,7 +144,7 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 				size="lg"
 				grow
 				leading={busy ? <Spinner /> : undefined}
-				disabled={busy || !document}
+				disabled={busy || !document || needsServer(format)}
 				onPress={() => void exportFile(true)}
 			/>
 			<Button
@@ -143,7 +152,7 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 				size="lg"
 				grow
 				tone="primary"
-				disabled={busy || !document}
+				disabled={busy || !document || needsServer(format)}
 				onPress={() => void exportFile(false)}
 			/>
 		</FooterBar>
@@ -194,6 +203,12 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 					{ id: "docx", label: t`Word`, reason: t`For portals that ask for it` },
 					{ id: "md", label: textFormatLabel(), reason: t`For pasting into forms` },
 					{ id: "json", label: t`JSON backup`, reason: t`Imports back into Interview Helper` },
+					...(more && standards
+						? [
+								{ id: "pdfa", label: "PDF/A-2b", reason: t`For long-term storage. Uses the server’s PDF service.` },
+								{ id: "pdfua", label: "PDF/UA", reason: t`Tagged for screen readers. Uses the server’s PDF service.` },
+							]
+						: []),
 					...(more ? [{ id: "odt", label: t`OpenDocument`, reason: t`For editable documents` }] : []),
 				] as const
 			).map((item) => (
@@ -230,7 +245,7 @@ function ExportContent({ letter = false }: { letter?: boolean }) {
 						onBlur={() => {
 							if (keepsName) setName(undefined);
 						}}
-						suffix={`.${format}`}
+						suffix={isStandardPdf(format) ? ".pdf" : `.${format}`}
 					/>
 				</Form>
 			</View>

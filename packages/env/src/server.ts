@@ -74,6 +74,16 @@ export const env = createEnv({
 		// Application
 		CLOUDFLARE: z.stringbool().default(false),
 		APP_URL: z.url({ protocol: /https?/ }),
+		R01_GOTENBERG_URL: z
+			.url({ protocol: /^https?$/ })
+			.refine((value) => {
+				if (!URL.canParse(value)) return false;
+				const url = new URL(value);
+				const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+				return (local || url.protocol === "https:") && !url.username && !url.password && !/[?#]/.test(value);
+			}, "Use HTTPS or loopback HTTP without credentials, a query or a fragment")
+			.transform((value) => value.replace(/\/+$/, ""))
+			.optional(),
 		APP_REVISION: z
 			.string()
 			.regex(/^[a-f0-9]{40}$/)

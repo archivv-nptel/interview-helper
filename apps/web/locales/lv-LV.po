@@ -9209,6 +9209,10 @@ msgid "For LibreOffice and other open editors. Simpler layout."
 msgstr "LibreOffice un citiem atvērtiem redaktoriem. Vienkāršāks izkārtojums."
 
 #: src/features/resume/share/download-tab.tsx
+msgid "For long-term storage. Uses the server’s PDF service."
+msgstr ""
+
+#: src/features/resume/share/download-tab.tsx
 msgid "For portals and recruiters that ask for Word. Simpler layout."
 msgstr "Portāliem un personāla atlases speciālistiem, kas prasa Word. Vienkāršāks izkārtojums."
 
@@ -19590,6 +19594,10 @@ msgstr "U"
 #: src/features/applications/components/list-view.tsx
 msgid "Tag"
 msgstr "Birka"
+
+#: src/features/resume/share/download-tab.tsx
+msgid "Tagged for screen readers. Uses the server’s PDF service."
+msgstr ""
 
 #: src/dialogs/resume/index.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
