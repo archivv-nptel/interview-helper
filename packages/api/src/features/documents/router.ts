@@ -4,7 +4,6 @@ import { env } from "@reactive-resume/env/server";
 import { getResumeExportData, standardPdfFormats } from "@reactive-resume/resume/export-sections";
 import { writableResumeDataSchema } from "@reactive-resume/schema/resume/write";
 import { getExportFileName } from "@reactive-resume/utils/file";
-import { contentDisposition } from "@reactive-resume/utils/http";
 import { protectedProcedure } from "../../context";
 import { documentsDto } from "../../dto/documents";
 import { pdfRenderRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
@@ -55,7 +54,7 @@ export const documentsRouter = {
 			const filename = `${getExportFileName({ name: "", slug: "", data }, input.target)}.pdf`;
 			try {
 				const { createStandardPdfFile } = await import("@reactive-resume/pdf/server");
-				const file = await createStandardPdfFile({
+				return await createStandardPdfFile({
 					data,
 					filename,
 					format: input.format,
@@ -64,8 +63,6 @@ export const documentsRouter = {
 					renderOptions: { includeCoverLetterHeader: input.target === "cover-letter" },
 					signal,
 				});
-				context.resHeaders?.set("Content-Disposition", contentDisposition(filename));
-				return file;
 			} catch {
 				// Upstream errors can include the markup, image URLs and other personal information.
 				throw new ORPCError("BAD_GATEWAY", { message: "Couldn't generate the requested PDF. Try again." });
