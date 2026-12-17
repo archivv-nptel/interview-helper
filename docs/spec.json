@@ -148128,6 +148128,70 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"simulation": {
+											"type": "object",
+											"properties": {
+												"workday": {
+													"type": "object",
+													"propertyNames": {
+														"enum": [
+															"name",
+															"email",
+															"phone",
+															"experience",
+															"dates",
+															"education",
+															"skills"
+														],
+														"type": "string"
+													},
+													"additionalProperties": {
+														"enum": [
+															"found",
+															"review",
+															"missing"
+														],
+														"type": "string"
+													}
+												},
+												"greenhouse": {
+													"type": "object",
+													"propertyNames": {
+														"enum": [
+															"name",
+															"email",
+															"phone",
+															"experience",
+															"dates",
+															"education",
+															"skills"
+														],
+														"type": "string"
+													},
+													"additionalProperties": {
+														"enum": [
+															"found",
+															"review",
+															"missing"
+														],
+														"type": "string"
+													}
+												},
+												"partial": {
+													"type": "boolean"
+												},
+												"columns": {
+													"type": "boolean"
+												}
+											},
+											"required": [
+												"workday",
+												"greenhouse",
+												"partial",
+												"columns"
+											],
+											"description": "Heuristic field extraction estimates. No candidate score or vendor call."
+										},
 										"version": {
 											"const": 1
 										},
@@ -148926,6 +148990,42 @@
 												{
 													"type": "object",
 													"properties": {
+														"skillGaps": {
+															"type": "array",
+															"items": {
+																"type": "object",
+																"properties": {
+																	"key": {
+																		"type": "string"
+																	},
+																	"skill": {
+																		"type": "string"
+																	},
+																	"priority": {
+																		"enum": [
+																			"required",
+																			"requested",
+																			"preferred"
+																		],
+																		"type": "string"
+																	},
+																	"related": {
+																		"type": "array",
+																		"items": {
+																			"type": "string"
+																		},
+																		"readOnly": true
+																	}
+																},
+																"required": [
+																	"key",
+																	"skill",
+																	"priority",
+																	"related"
+																]
+															},
+															"readOnly": true
+														},
 														"terms": {
 															"type": "array",
 															"items": {
@@ -149117,7 +149217,7 @@
 			"post": {
 				"operationId": "createResumeJobMatch",
 				"summary": "Match resume terms to a job posting",
-				"description": "Runs the editor's deterministic term matching and respects terms hidden on this resume. No AI provider is needed.",
+				"description": "Reports term coverage and ranked skill gaps, respecting terms hidden on this resume. No external provider receives the job posting.",
 				"tags": [
 					"Checks"
 				],
@@ -149170,6 +149270,41 @@
 								"schema": {
 									"type": "object",
 									"properties": {
+										"skillGaps": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"key": {
+														"type": "string"
+													},
+													"skill": {
+														"type": "string"
+													},
+													"priority": {
+														"enum": [
+															"required",
+															"requested",
+															"preferred"
+														],
+														"type": "string"
+													},
+													"related": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														},
+														"readOnly": true
+													}
+												},
+												"required": [
+													"key",
+													"skill",
+													"priority",
+													"related"
+												]
+											}
+										},
 										"found": {
 											"type": "array",
 											"items": {
@@ -149235,6 +149370,7 @@
 										}
 									},
 									"required": [
+										"skillGaps",
 										"found",
 										"missing",
 										"total"

@@ -5339,6 +5339,10 @@ msgstr "Kolonnas"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "Kolonnas tiek saskaņotas automātiski. Pārbaudiet saskaņojumu, pirms kaut kas tiek saglabāts."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Kolonnas var kodēt, lai teksts tiek nolasīts."
@@ -8254,6 +8258,7 @@ msgstr "Redakcionāls"
 msgid "Edits go to a copy, never to this resume."
 msgstr "Labojumi tiek veikti kopijā, nekad ne šajā CV."
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "Efektīvs"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "Darba devējs"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "Pakete darba devēja formulāram"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "Iziet no fokusa režīma"
 msgid "Expected"
 msgstr "Paredzēts"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "Mazāk kolonnu"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "Mazāks atbalsta pieprasījumu skaits vēl nav pamatots ar skaitli. Pasniedziet to kā savu novērojumu."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "Formatēšana"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "atrasts"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "Darba sludinājums (neobligāts)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "Darba sludinājums <0>neobligāti · pievieno atslēgvārdu atbilstību</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "Mans uzdevums bija noskaidrot iemeslu, nepalielinot atbalsta darba apjom
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "Nav jautājumu, ko uzdot pirms lēmuma."
 msgid "No recorded answers are available."
 msgstr "Nav pieejamu reģistrētu atbilžu."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "Vēl nav atbilžu"
@@ -13414,6 +13438,7 @@ msgstr "Ne man"
 msgid "not found"
 msgstr "nav atrasts"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "Nav atrasts"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "Daļa no katras publiskās saites. Vecās saites darbojas vēl 30 dienas pēc izmaiņām."
@@ -14809,6 +14839,7 @@ msgstr "Gadā"
 msgid "Persian"
 msgstr "Persiešu"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "Preferences"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "Vēlmes · ko jūs meklējat"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "noraidīts"
 msgid "Rejected"
 msgstr "Noraidīts"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "Attiecības"
@@ -16560,6 +16603,10 @@ msgstr "Atbildiet uz piedāvājumu līdz {0} · {deadlineRelative}. Jūs sūtāt
 msgid "Report a bug"
 msgstr "Ziņot par kļūdu"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Pieprasītā summa"
@@ -16572,6 +16619,10 @@ msgstr "Pieprasītā alga"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "Pieprasīt paroli"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "Atgriezieties lietotnē un mēģiniet vēlreiz."
 msgid "Reuse scope"
 msgstr "Atkārtoti izmantot tvērumu"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "Izmērs"
 msgid "Skill"
 msgstr "Prasme"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Prasmes"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "Dažas sistēmas nepareizi apstrādā attēlus, un dažās valstīs foto
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "Dažas sistēmas atpazīst tikai saites, kas sākas ar https://. Šī tiek nolasīta kā vienkāršs teksts: “{value}”."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "Versija, kas nosūtīta uzņēmumam {company} {sentOn} · tā nekad nema
 msgid "The Word document's text."
 msgstr "Word dokumenta teksts."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "Šie labojumi ir no laika, pirms asistents reģistrēja, kurš darba slu
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "Šie labojumi izmanto darba sludinājumu, tāpēc tie nonāk šī CV kopijā, kas izveidota tam darbam. Izveidojiet kopiju darbam un jautājiet vēlreiz tur; šis CV paliek nemainīgs."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

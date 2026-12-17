@@ -277,6 +277,12 @@ msgstr "{1}件中{0}件が合格"
 msgid "{0} of {1} requirements have evidence"
 msgstr "{1}件中{0}件の要件に裏付けあり"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{1} 件中 {0} 件の用語が見つかりました"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "色を変更しました"
 msgid "Columns"
 msgstr "列"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "列は、テキストが読み取られる順序を乱す可能性があります。"
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "編集セッション"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "学歴"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "学歴 · スキル · 言語"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "メール、電話、リンク"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "エクスポート時にすべてのフォントを埋め込み、文字が意図通りに表示されるようにしてください。"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "すべての編集セッションが保存されます。"
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "職歴"
 
@@ -3360,6 +3377,10 @@ msgstr "削除した事実"
 msgid "Form answers"
 msgstr "フォームの回答"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3525,6 +3546,14 @@ msgstr "{0}様"
 
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
+msgstr "非表示"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
 msgstr "非表示"
 
 #: src/features/builder/share/web-page-screen.tsx
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "求人リンクまたは求人テキスト"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "ジョブマッチ"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "求人情報(任意)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "必須条件"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "名前"
@@ -4849,6 +4884,10 @@ msgstr "電話番号が見つかりませんでした。"
 msgid "No proposed edits yet."
 msgstr "まだ編集の提案がありません。"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "グラフにする返信はまだありません"
@@ -4948,6 +4987,11 @@ msgstr "比較できるだけの応募がまだありません。それぞれ 3 
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "興味なし"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "見つかりません"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "用紙を変更しました"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Parcel & Co.は週3日の出社が必要で、希望の上限2日を超えています。"
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "一部裏付けあり"
@@ -5467,6 +5516,7 @@ msgstr "人物"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "電話番号"
@@ -5585,6 +5635,10 @@ msgstr "単一列のレイアウトを優先するか、サイドの列は短く
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "環境設定"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "すべて却下"
 msgid "Rejected"
 msgstr "拒否されました"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "オファーに返答する"
 msgid "Reply to the offer by {0}"
 msgstr "{0}までに内定に回答"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "機能別のリクエスト数、過去30日間"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "リトライ"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "レビュー"
@@ -6869,8 +6940,13 @@ msgstr "状況"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "スキル"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "レジュメの一部のテキストは除外されました。その他
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "一部のシステムは画像を誤って処理しており、国によっては写真の使用が推奨されていません。"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "ページが画像であり、背後にテキストがありません。
 msgid "The passwords don't match."
 msgstr "パスワードが一致しません。"
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "求人情報のテキストまたは取得したページ。リンクは、リーダーと読み取り先のサイトにも送られます。"
@@ -7467,6 +7551,10 @@ msgstr "1ページ目の冒頭が氏名のようには見えません。"
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "バージョンが削除されます。現在のレジュメは変更されません。"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "テーマ"
@@ -7482,6 +7570,10 @@ msgstr "プロフィール、ポートフォリオ、リポジトリへのリン
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "概要の段落がありません。"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

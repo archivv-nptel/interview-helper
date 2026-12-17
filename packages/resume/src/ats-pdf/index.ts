@@ -13,6 +13,7 @@ import { pdfRuleCategory, pdfRuleSeverity } from "./catalog";
 import { buildExtractedDocument } from "./extract";
 import { matchJobDescription } from "./jd/match";
 import { locateEvidence } from "./locate";
+import { simulateParsers } from "./parsers";
 import { PDF_CHECKS } from "./rules";
 import { scoreChecks } from "./score";
 
@@ -104,6 +105,7 @@ export function analyzePdfResume(raw: RawExtraction, options: AnalyzePdfOptions 
 
 	return {
 		version: 1,
+		simulation: simulateParsers(raw, doc, semantics),
 		score: breakdown.score,
 		cappedBy: breakdown.cappedBy,
 		categories: breakdown.categories,
@@ -155,6 +157,9 @@ export type {
 } from "./types";
 export type { PdfRuleCode };
 
+export { parserFields } from "./parsers";
+export type { ParserField, ParserProfile, ParserSimulation } from "./parsers";
+export type { SkillGap } from "./jd/skill-gaps";
 export { pdfVerdict } from "./verdict";
 export type { PdfVerdict } from "./verdict";
 export { buildResumeSemantics } from "./analyze/semantics";

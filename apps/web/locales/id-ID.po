@@ -5339,6 +5339,10 @@ msgstr "Kolom"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "Kolom dicocokkan untuk Anda. Periksa pencocokannya sebelum apa pun disimpan."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Kolom dapat mengacak urutan teks dibaca."
@@ -8254,6 +8258,7 @@ msgstr "Editorial"
 msgid "Edits go to a copy, never to this resume."
 msgstr "Edit masuk ke salinan, tidak pernah ke CV ini."
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "Efisien"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "Pemberi kerja"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "Paket formulir pemberi kerja"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "Keluar dari mode fokus"
 msgid "Expected"
 msgstr "Diperkirakan"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "Lebih sedikit kolom"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "Berkurangnya tiket dukungan belum didukung angka. Sampaikan sebagai sesuatu yang Anda amati."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "Pemformatan"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "ditemukan"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "Lowongan (opsional)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "Lowongan kerja <0>opsional · menambahkan pencocokan kata kunci</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "Tugas saya adalah mencari tahu penyebabnya, tanpa menambah beban tim duk
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "Tidak ada pertanyaan yang perlu ditanyakan sebelum memutuskan."
 msgid "No recorded answers are available."
 msgstr "Tidak ada jawaban tercatat yang tersedia."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "Belum ada balasan"
@@ -13414,6 +13438,7 @@ msgstr "Bukan untuk saya"
 msgid "not found"
 msgstr "tidak ditemukan"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "Tidak ditemukan"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "Bagian dari setiap tautan publik. Tautan lama tetap berfungsi selama 30 hari setelah perubahan."
@@ -14809,6 +14839,7 @@ msgstr "Per tahun"
 msgid "Persian"
 msgstr "Persia"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "Preferensi"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "Preferensi · apa yang Anda cari"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "ditolak"
 msgid "Rejected"
 msgstr "Ditolak"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "Hubungan"
@@ -16560,6 +16603,10 @@ msgstr "Balas penawaran paling lambat {0} · {deadlineRelative}. Anda mengirim d
 msgid "Report a bug"
 msgstr "Laporkan bug"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Jumlah yang diminta"
@@ -16572,6 +16619,10 @@ msgstr "Gaji yang diminta"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "Memerlukan kata sandi"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "Kembali ke aplikasi dan coba lagi."
 msgid "Reuse scope"
 msgstr "Cakupan penggunaan ulang"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "Ukuran"
 msgid "Skill"
 msgstr "Keahlian"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Keahlian"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "Beberapa sistem salah menangani gambar, dan foto tidak dianjurkan di beb
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "Beberapa sistem hanya mengenali tautan yang dimulai dengan https://. Tautan ini dibaca sebagai teks biasa: “{value}”."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "Versi yang dikirim ke {company} pada {sentOn} · tidak pernah berubah"
 msgid "The Word document's text."
 msgstr "Teks dokumen Word."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "Suntingan ini berasal dari sebelum asisten mencatat lowongan mana yang d
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "Suntingan ini memakai lowongan pekerjaan, jadi masuk ke salinan CV ini yang dibuat untuk pekerjaan tersebut. Salin CV untuk pekerjaan itu dan minta lagi di sana; CV ini tetap tidak berubah."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

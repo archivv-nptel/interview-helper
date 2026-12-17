@@ -51,6 +51,7 @@ function boardMatch(resumeText: string, hidden: readonly string[]) {
 		.filter((label) => !hidden.includes(label.toLowerCase()))
 		.map((label) => boardTerm(label, text.includes(label.toLowerCase())));
 	return {
+		skillGaps: [],
 		found: [...boardFound.map((label) => boardTerm(label, true)), ...missing.filter((term) => term.resumeCount > 0)],
 		missing: missing.filter((term) => term.resumeCount === 0),
 		total: boardTotal,
@@ -75,17 +76,18 @@ export function useJobMatch(data: ResumeData | null, applicationId: string | nul
 		const e = engine.data;
 		if (!e || !posting) return null;
 		const skip = new Set(hidden ?? []);
-		const terms = e
-			.matchJobDescription({
-				jobDescription: posting,
-				resumeText,
-				company: app?.company,
-				location: app?.location ?? undefined,
-				role: app?.role,
-			})
-			.terms.filter((term) => !skip.has(term.term))
+		const report = e.matchJobDescription({
+			jobDescription: posting,
+			resumeText,
+			company: app?.company,
+			location: app?.location ?? undefined,
+			role: app?.role,
+		});
+		const terms = report.terms
+			.filter((term) => !skip.has(term.term))
 			.map((term) => ({ ...term, label: termAsWritten(e.surfaceFormsOf(term.term), posting) ?? term.term }));
 		return {
+			skillGaps: (report.skillGaps ?? []).filter((gap) => !skip.has(gap.key)),
 			found: terms.filter((term) => term.resumeCount > 0),
 			missing: terms.filter((term) => term.resumeCount === 0),
 			total: terms.length,

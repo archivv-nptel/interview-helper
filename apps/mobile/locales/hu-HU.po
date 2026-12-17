@@ -277,6 +277,12 @@ msgstr "{0}/{1} sikeres"
 msgid "{0} of {1} requirements have evidence"
 msgstr "{0}/{1} követelményhez van bizonyíték"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{0}/{1} kifejezés megtalálva"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "Szín módosítva"
 msgid "Columns"
 msgstr "Oszlopok"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Az oszlopok kódolhatják a sorrend szövegének beolvasását."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "Szerkesztési munkamenet"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "Tanulmányok"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "Tanulmányok · Készségek · Nyelvek"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "E-mail, telefon, hivatkozások"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Ágyazz be minden betűtípust exportáláskor, hogy a karakterek a szándékod szerint jelenjenek meg."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "Minden szerkesztési munkamenet megmarad."
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "Tapasztalat"
 
@@ -3360,6 +3377,10 @@ msgstr "Elfelejtett adatok"
 msgid "Form answers"
 msgstr "Űrlapválaszok"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "Kedves {0}!"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "Rejtett"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "Elrejtés"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "Állás linkje vagy álláshirdetés szövege"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "Állásmeccs"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "Álláshirdetés (nem kötelező)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "Elengedhetetlen"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "Név"
@@ -4849,6 +4884,10 @@ msgstr "Nem található telefonszám."
 msgid "No proposed edits yet."
 msgstr "Még nincsenek javasolt módosítások."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "Még nincs megjeleníthető válasz a diagramon"
@@ -4948,6 +4987,11 @@ msgstr "Még nincs elég jelentkezés az összehasonlításhoz: ehhez mindenből
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Nem nekem való"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "Nem található"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "Papír módosítva"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "A Parcel & Co. 3 irodai napot kér, ami több a 2 napos korlátodnál."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "Részben alátámasztva"
@@ -5467,6 +5516,7 @@ msgstr "Személyek"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "Telefonszám"
@@ -5585,6 +5635,10 @@ msgstr "Részesítsd előnyben az egyoszlopos elrendezést, vagy tartsd meg az o
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "Preferenciák"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "Mind elutasítása"
 msgid "Rejected"
 msgstr "Elutasítva"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "Válasz az ajánlatra"
 msgid "Reply to the offer by {0}"
 msgstr "Válasz az ajánlatra eddig: {0}"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Kérések funkciónként az elmúlt 30 napban"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "Újrapróbálkozás"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "Tekintse át"
@@ -6869,8 +6940,13 @@ msgstr "Helyzet"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "Készségek"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "Az önéletrajz szövegének egy része kimaradt; a többi tényt add ho
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "Egyes rendszerek rosszul kezelik a képeket, és egyes országokban nem javasolják a fotók készítését."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "Az oldalak képek, mögöttük nincs szöveg."
 msgid "The passwords don't match."
 msgstr "A jelszavak nem egyeznek."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "A hirdetés szövege vagy a letöltött oldal. A linkek is az olvasóhoz és az olvasott oldalhoz kerülnek."
@@ -7467,6 +7551,10 @@ msgstr "Az első oldal teteje nem néz ki névnek."
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "A verzió törlődik. A jelenlegi önéletrajz nem változik."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "Téma"
@@ -7482,6 +7570,10 @@ msgstr "Nincs link egy profilra, portfólióra vagy tárolóra (repository)."
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "Nincs összefoglaló bekezdés."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

@@ -7,7 +7,7 @@ description: "Find out whether applicant tracking software can read your resume 
 
 The ATS checker answers one question: can software read your resume? It opens a PDF the way an applicant tracking system (ATS) does, pulls out the text, and shows you what survived and what didn't. It works with a PDF made in any tool, not only Interview Helper.
 
-The check runs entirely in your browser. The file isn't uploaded or stored, and you don't need an account.
+On the web, the PDF and job posting stay in your browser. In the mobile app, the server reads the PDF in memory and returns the extracted text. The posting stays on your device. Neither app contacts a hiring platform.
 
 The header keeps **Sign in** and **Build your resume** available on phones too; signed-in visitors get **Go to dashboard**. Use the hanging bulb to change the theme, or the language control to choose the checker's language. The footer links to the product homepage's features, documentation and community.
 
@@ -67,6 +67,10 @@ The five scored categories are:
 
 Only the first 30 pages of a long file are checked; the report says so when that happens.
 
+## Compare skills with the posting
+
+**Job match** keeps exact terms and aliases separate from related experience. **Skills to review** ranks missing requirements ahead of general and preferred skills. If a posting asks for SQL and your resume says PostgreSQL, check whether you can describe the SQL you wrote. The suggestion alone adds no credit. The English skill list is limited and the ordering is an estimate.
+
 ## See your file as software reads it
 
 Above your file, switch between two views:
@@ -82,6 +86,10 @@ Compare the two. Look for a sidebar landing in the middle of your experience, co
     alt="ATS checker with What a parser reads selected, showing the fictional resume as extracted plain text"
   />
 </Frame>
+
+Under **What a parser reads**, the **Parser simulator** compares seven fields. The Workday model expects contact details near the top and dates inside the work section. The Greenhouse model also considers later contact details and dated roles without a section heading. Both are local approximations. The estimates do not predict what a particular employer sees.
+
+**Review** means the evidence is ambiguous. Check for multiple contact details, missing or reversed date ranges and mixed columns. **Not found** means the model could not identify the field in the text it read. Check the original file if a page was unreadable or skipped.
 
 ## Fix the issues in Interview Helper
 

@@ -1,5 +1,5 @@
 import type { RouterInput } from "@/libs/orpc/client";
-import type { JdTermMatch } from "@reactive-resume/resume/ats-pdf";
+import type { JdTermMatch, SkillGap } from "@reactive-resume/resume/ats-pdf";
 import type { ResumeData, SkillItem } from "@reactive-resume/schema/resume/data";
 import type { CSSProperties } from "react";
 import { ph, t } from "@lingui/core/macro";
@@ -26,6 +26,7 @@ import { CheckAiLine } from "./ai-line";
 import { List, ListRow } from "@/components/calm/list-row";
 import { applicationsListQueryKey, applicationsListQueryOptions } from "@/features/applications/queries";
 import { openAssistantFrom } from "@/features/assistant/open";
+import { SkillGaps } from "@/features/ats-checker/report/compatibility";
 import { useNewDocumentsStore } from "@/features/documents/new-documents";
 import {
 	savePendingChanges,
@@ -45,7 +46,7 @@ const MAX_POSTING_CHARS = 20_000;
 /** A posting term, with `label` as the posting writes it ("C#" rather than the matcher's "csharp"). */
 type MatchedTerm = JdTermMatch & { label: string };
 
-type JobMatchResult = { found: MatchedTerm[]; missing: MatchedTerm[]; total: number };
+type JobMatchResult = { skillGaps?: readonly SkillGap[]; found: MatchedTerm[]; missing: MatchedTerm[]; total: number };
 
 export type JobMatch = {
 	/** The application the resume was made for, once the list has loaded. */
@@ -97,18 +98,19 @@ export function useJobMatch(data: ResumeData | undefined, selectedId?: string): 
 	const result = useMemo(() => {
 		if (!engine || !posting) return null;
 		const hidden = new Set(hiddenTerms ?? []);
-		const terms = engine
-			.matchJobDescription({
-				jobDescription: posting,
-				resumeText,
-				company: selectedApplication?.company,
-				location: selectedApplication?.location ?? undefined,
-				role: selectedApplication?.role,
-			})
-			.terms.filter((term) => !hidden.has(term.term))
+		const report = engine.matchJobDescription({
+			jobDescription: posting,
+			resumeText,
+			company: selectedApplication?.company,
+			location: selectedApplication?.location ?? undefined,
+			role: selectedApplication?.role,
+		});
+		const terms = report.terms
+			.filter((term) => !hidden.has(term.term))
 			.map((term) => ({ ...term, label: termAsWritten(engine.surfaceFormsOf(term.term), posting) ?? term.term }));
 
 		return {
+			skillGaps: (report.skillGaps ?? []).filter((gap) => !hidden.has(gap.key)),
 			found: terms.filter((term) => term.resumeCount > 0),
 			missing: terms.filter((term) => term.resumeCount === 0),
 			total: terms.length,
@@ -217,6 +219,7 @@ export function JobMatchTab({ match }: JobMatchTabProps) {
 		<div className="flex min-h-full flex-col gap-3.5">
 			{aiLine}
 			<PostingSource application={application} contextOnly={match.contextOnly} />
+			<SkillGaps gaps={result?.skillGaps} />
 
 			{!result ? (
 				<p className="flex items-center gap-2 text-sm text-ink-2">

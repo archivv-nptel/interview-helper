@@ -5339,6 +5339,10 @@ msgstr "Cột"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "Các cột được khớp sẵn cho bạn. Hãy kiểm tra trước khi lưu."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Các cột có thể xáo trộn thứ tự văn bản được đọc vào."
@@ -8254,6 +8258,7 @@ msgstr "Phong cách biên tập"
 msgid "Edits go to a copy, never to this resume."
 msgstr "Chỉnh sửa được áp dụng cho bản sao, không bao giờ cho sơ yếu lý lịch này."
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "Hiệu quả"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "Nhà tuyển dụng"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "Bộ hồ sơ cho biểu mẫu của nhà tuyển dụng"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "Thoát chế độ lấy nét"
 msgid "Expected"
 msgstr "Dự kiến"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "Ít cột hơn"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "Việc giảm phiếu hỗ trợ chưa có số liệu chứng minh. Hãy nói đó là điều bạn quan sát được."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "Định dạng"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "đã tìm thấy"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "Tin tuyển dụng (tùy chọn)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "Tin tuyển dụng <0>không bắt buộc · thêm so khớp từ khóa</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "Nhiệm vụ của tôi là tìm ra nguyên nhân mà không làm tăng 
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "Không có câu hỏi nào cần hỏi trước khi quyết định."
 msgid "No recorded answers are available."
 msgstr "Không có câu trả lời nào được ghi lại."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "Chưa có phản hồi"
@@ -13414,6 +13438,7 @@ msgstr "Không phù hợp với tôi"
 msgid "not found"
 msgstr "không tìm thấy"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "Không tìm thấy"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "Là một phần của mọi liên kết công khai. Liên kết cũ vẫn hoạt động trong 30 ngày sau khi thay đổi."
@@ -14809,6 +14839,7 @@ msgstr "Mỗi năm"
 msgid "Persian"
 msgstr "Ba Tư"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "Mong muốn"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "Tùy chọn · điều bạn đang tìm kiếm"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "đã từ chối"
 msgid "Rejected"
 msgstr "Vật bị loại bỏ"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "Mối quan hệ"
@@ -16560,6 +16603,10 @@ msgstr "Trả lời lời đề nghị trước {0} · {deadlineRelative}. Bạn
 msgid "Report a bug"
 msgstr "Báo lỗi"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Số tiền yêu cầu"
@@ -16572,6 +16619,10 @@ msgstr "Mức lương yêu cầu"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "Yêu cầu mật khẩu"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "Quay lại ứng dụng và thử lại."
 msgid "Reuse scope"
 msgstr "Phạm vi dùng lại"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "Kích thước"
 msgid "Skill"
 msgstr "Kỹ năng"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Kỹ năng"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "Một số hệ thống xử lý sai hình ảnh và hình ảnh không 
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "Một số hệ thống chỉ nhận diện các liên kết bắt đầu bằng https://. Liên kết này được đọc dưới dạng văn bản thuần: “{value}”."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "Phiên bản đã gửi cho {company} vào {sentOn} · không bao giờ 
 msgid "The Word document's text."
 msgstr "Văn bản của tài liệu Word."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "Các chỉnh sửa này có từ trước khi trợ lý ghi nhận tin t
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "Các chỉnh sửa này dùng một tin tuyển dụng, nên chúng được áp dụng cho bản sao của sơ yếu lý lịch này dành cho công việc đó. Hãy tạo bản sao cho công việc và hỏi lại ở đó; sơ yếu lý lịch này vẫn giữ nguyên."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

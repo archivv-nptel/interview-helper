@@ -7,6 +7,7 @@ import { Badge } from "@reactive-resume/ui/components/badge";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { getPdfCategoryDescription, getPdfCategoryLabel } from "../messages";
+import { ParserComparison } from "./compatibility";
 import { FindingRow } from "./finding-row";
 import { JdCoverage } from "./jd-coverage";
 import { ScoreHeader } from "./score-header";
@@ -42,6 +43,7 @@ export function AtsPdfReportView({ report, className }: ReportViewProps) {
 	return (
 		<div className={cn("space-y-4", className)}>
 			<ScoreHeader report={report} />
+			{report.simulation && <ParserComparison simulation={report.simulation} />}
 
 			{report.document.truncated && (
 				<p className="text-xs leading-normal text-ink-3">

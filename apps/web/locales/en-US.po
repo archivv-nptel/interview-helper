@@ -5339,6 +5339,10 @@ msgstr "Columns"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "Columns are matched for you. Check the match before anything is saved."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr "Columns can mix sections. Check the reading order or try a single column."
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Columns can scramble the order text is read in."
@@ -8254,6 +8258,7 @@ msgstr "Editorial"
 msgid "Edits go to a copy, never to this resume."
 msgstr "Edits go to a copy, never to this resume."
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "Efficient"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "Employer"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "Employer-form packet"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr "Employment dates"
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "Exit focus mode"
 msgid "Expected"
 msgstr "Expected"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "Fewer columns"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr "Field"
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "Formatting"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "found"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr "Found"
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "Job posting (optional)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "Job posting <0>optional · adds a keyword match</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr "Job posting <0>optional · compares skills and terms</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "My job was to find out why, without adding support work."
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "No questions to ask before deciding."
 msgid "No recorded answers are available."
 msgstr "No recorded answers are available."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr "No related skill found."
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "No replies yet"
@@ -13414,6 +13438,7 @@ msgstr "Not for me"
 msgid "not found"
 msgstr "not found"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "Not found"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr "Parser simulator"
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "Part of every public link. Old links keep working for 30 days after a change."
@@ -14809,6 +14839,7 @@ msgstr "Per year"
 msgid "Persian"
 msgstr "Persian"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "Preferences"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "Preferences · what you are looking for"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr "Preferred"
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "rejected"
 msgid "Rejected"
 msgstr "Rejected"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr "Related experience in your resume includes {examples}."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr "Related skills can help you describe experience. Only add a skill you have used."
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "Relationship"
@@ -16560,6 +16603,10 @@ msgstr "Reply to the offer by {0} · {deadlineRelative}. You send from your own 
 msgid "Report a bug"
 msgstr "Report a bug"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr "Requested"
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Requested amount"
@@ -16572,6 +16619,10 @@ msgstr "Requested salary"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "Require a password"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr "Required"
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "Return to the application and try again."
 msgid "Reuse scope"
 msgstr "Reuse scope"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "Size"
 msgid "Skill"
 msgstr "Skill"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Skills"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr "Skills to review"
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "Some systems mishandle images, and photos are discouraged in some countr
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr "Some text could not be checked. Verify missing fields in the original PDF."
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "The version sent to {company} on {sentOn} · it never changes"
 msgid "The Word document's text."
 msgstr "The Word document's text."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "These edits are from before the assistant recorded which job posting the
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

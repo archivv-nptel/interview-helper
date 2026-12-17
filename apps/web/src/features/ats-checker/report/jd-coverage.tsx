@@ -1,6 +1,7 @@
 import type { JdMatchReport } from "@reactive-resume/resume/ats-pdf";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react/macro";
+import { SkillGaps } from "./compatibility";
 import { Chip } from "@/components/calm/filter-bar";
 
 type JdCoverageProps = {
@@ -13,6 +14,7 @@ type JdCoverageProps = {
  */
 export function JdCoverage({ jd }: JdCoverageProps) {
 	if (jd.totalTerms === 0) {
+		if (jd.skillGaps?.length) return <SkillGaps gaps={jd.skillGaps} />;
 		return (
 			<p className="t-small text-ink-3">
 				<Trans>
@@ -37,6 +39,9 @@ export function JdCoverage({ jd }: JdCoverageProps) {
 				<Trans>Terms the pasted posting stresses, looked for in your file's text.</Trans>
 			</p>
 
+			<div className="pt-3">
+				<SkillGaps gaps={jd.skillGaps} />
+			</div>
 			{matched.length > 0 && (
 				<>
 					<p className="pt-4 pb-1.5 t-small font-semibold">

@@ -5339,6 +5339,10 @@ msgstr "Sütunlar"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "Sütunlar sizin için eşleştirilir. Herhangi bir şey kaydedilmeden önce eşleşmeyi kontrol edin."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Sütunlar metnin okunma sırasını karıştırabilir."
@@ -8254,6 +8258,7 @@ msgstr "Editoryal"
 msgid "Edits go to a copy, never to this resume."
 msgstr "Düzenlemeler bu özgeçmişe değil, her zaman bir kopyaya gider."
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "Verimli"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "İşveren"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "İşveren formu paketi"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "Odak modundan çık"
 msgid "Expected"
 msgstr "Beklenen"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "Daha az sütun"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "“Daha az destek talebi” henüz bir sayıyla desteklenmiyor. Bunu fark ettiğiniz bir şey olarak söyleyin."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "Biçimlendirme"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "bulundu"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "İş ilanı (isteğe bağlı)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "İş ilanı <0>isteğe bağlı · anahtar kelime eşleşmesi ekler</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "Görevim, destek yükünü artırmadan nedenini bulmaktı."
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "Karar vermeden önce sorulacak soru yok."
 msgid "No recorded answers are available."
 msgstr "Kayıtlı cevap mevcut değil."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "Henüz yanıt yok"
@@ -13414,6 +13438,7 @@ msgstr "Bana göre değil"
 msgid "not found"
 msgstr "bulunamadı"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "Bulunamadı"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "Herkese açık her bağlantının parçasıdır. Bir değişiklikten sonra eski bağlantılar 30 gün daha çalışır."
@@ -14809,6 +14839,7 @@ msgstr "Yıl başına"
 msgid "Persian"
 msgstr "Farsça"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "Tercihler"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "Tercihler · aradığınız şey"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "reddedildi"
 msgid "Rejected"
 msgstr "Reddedilmiş"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "İlişki"
@@ -16560,6 +16603,10 @@ msgstr "Teklife {0} tarihine kadar yanıt verin · {deadlineRelative}. Kendi e-p
 msgid "Report a bug"
 msgstr "Bir hata bildir"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "İstenen tutar"
@@ -16572,6 +16619,10 @@ msgstr "İstenen maaş"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "Şifre gerektir"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "Uygulamaya dönün ve tekrar deneyin."
 msgid "Reuse scope"
 msgstr "Yeniden kullanım kapsamı"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "Boyut"
 msgid "Skill"
 msgstr "Yetenek"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Yetenekler"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "Bazı sistemler görselleri yanlış kullanıyor ve bazı ülkelerde fot
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "Bazı sistemler yalnızca https://. ile başlayan bağlantıları tanır. Bu, düz metin olarak okunur: \"{value}\"."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "{sentOn} tarihinde {company} şirketine gönderilen sürüm · hiç değ
 msgid "The Word document's text."
 msgstr "Word belgesinin metni."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "Bu düzenlemeler, asistanın hangi iş ilanını kullandığını kaydet
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "Bu düzenlemeler bir iş ilanı kullanıyor; bu yüzden bu özgeçmişin o iş için yapılmış bir kopyasına giderler. İş için kopyasını alın ve orada yeniden isteyin; bu özgeçmiş değişmeden kalır."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

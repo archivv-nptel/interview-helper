@@ -1,4 +1,6 @@
 import type { PdfRuleCode } from "./catalog";
+import type { SkillGap } from "./jd/skill-gaps";
+import type { ParserSimulation } from "./parsers";
 import type { CustomSectionType } from "@reactive-resume/schema/resume/data";
 
 // ---------------------------------------------------------------------------
@@ -369,6 +371,8 @@ export type JdTermMatch = {
 };
 
 export type JdMatchReport = {
+	/** Evidence suggestions are separate from exact term coverage. Older clients may omit this. */
+	skillGaps?: readonly SkillGap[];
 	/** Terms extracted from the job description, most important first. */
 	terms: readonly JdTermMatch[];
 	matchedTerms: readonly string[];
@@ -388,6 +392,8 @@ export type JdMatchReport = {
 };
 
 export type PdfAtsReport = {
+	/** Older servers return a report without the simulated parser fields. */
+	simulation?: ParserSimulation;
 	version: 1;
 	/** 0–100 integer. Blockers cap it; nothing rounds up past a cap. */
 	score: number;

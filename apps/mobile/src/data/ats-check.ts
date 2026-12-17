@@ -2,6 +2,7 @@ import type { PdfAtsReport } from "@reactive-resume/resume/ats-pdf";
 import { t } from "@lingui/core/macro";
 import { File } from "expo-file-system";
 import { getNetworkStateAsync } from "expo-network";
+import { matchJobDescription } from "@reactive-resume/resume/ats-pdf";
 import { rest } from "@/api/client";
 
 export type AtsResult = { report: PdfAtsReport; fullText: string };
@@ -46,7 +47,7 @@ export async function runAtsCheck(uri: string, name: string, posting: string, si
 
 	const body = new FormData();
 	body.append("file", file, name);
-	if (posting.trim()) body.append("jobDescription", posting.trim());
+	// The job posting stays on the device. Compare it with the text returned for this PDF.
 	const response = await rest("/pdf-checks", { method: "POST", body, signal });
 	if (!response.ok) {
 		if (response.status === 413) throw new AtsCheckError(t`That file is too large to check. PDFs up to 25 MB work.`);
@@ -56,5 +57,12 @@ export async function runAtsCheck(uri: string, name: string, posting: string, si
 	}
 	// The server sends the report itself with `fullText` beside its fields (`checkPdf` output), not nested.
 	const { fullText, ...report } = (await response.json()) as PdfAtsReport & { fullText: string };
+	if (posting.trim()) {
+		report.jd = matchJobDescription({
+			jobDescription: posting,
+			resumeText: fullText,
+			documentHasHiddenText: report.findings.some(({ code }) => code === "INVISIBLE_TEXT" || code === "WHITE_TEXT"),
+		});
+	}
 	return { report, fullText };
 }
