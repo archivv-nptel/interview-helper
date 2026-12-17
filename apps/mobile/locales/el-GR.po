@@ -277,6 +277,12 @@ msgstr "{0} από {1} επιτυχή"
 msgid "{0} of {1} requirements have evidence"
 msgstr "{0} από {1} απαιτήσεις έχουν τεκμηρίωση"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{0} από {1} όρους βρέθηκαν"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "Το χρώμα άλλαξε"
 msgid "Columns"
 msgstr "Στήλες"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Οι στήλες μπορούν να ανακατέψουν το κείμενο της σειράς που διαβάζεται."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "Επεξεργασία συνεδρίας"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "Εκπαίδευση"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "Εκπαίδευση · Δεξιότητες · Γλώσσες"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "Email, τηλέφωνο, σύνδεσμοι"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Ενσωματώστε όλες τις γραμματοσειρές κατά την εξαγωγή, ώστε οι χαρακτήρες να αντιστοιχίζονται όπως επιθυμείτε."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "Κάθε συνεδρία επεξεργασίας διατηρείτα�
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "Εμπειρία"
 
@@ -3360,6 +3377,10 @@ msgstr "Στοιχεία που ξεχάστηκαν"
 msgid "Form answers"
 msgstr "Απαντήσεις φόρμας"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "Γεια σας {0},"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "Κρυφό"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "Απόκρυψη"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "Σύνδεσμος εργασίας ή κείμενο δημοσίευσης εργασίας"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "Ταίριασμα εργασίας"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "Αγγελία εργασίας (προαιρετική)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "Απαραίτητα"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "Όνομα"
@@ -4849,6 +4884,10 @@ msgstr "Δεν βρέθηκε αριθμός τηλεφώνου."
 msgid "No proposed edits yet."
 msgstr "Δεν υπάρχουν προτεινόμενες αλλαγές ακόμη."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "Δεν υπάρχουν ακόμα απαντήσεις στο γράφημα"
@@ -4948,6 +4987,11 @@ msgstr "Δεν υπάρχουν αρκετές αιτήσεις για σύγκ�
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Όχι για μένα"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "Δεν βρέθηκε"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "Το χαρτί άλλαξε"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Η Parcel & Co. ζητά 3 ημέρες στο γραφείο, πάνω από το όριό σας των 2."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "Μερικώς τεκμηριωμένο"
@@ -5467,6 +5516,7 @@ msgstr "Άτομα"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "Τηλέφωνο"
@@ -5585,6 +5635,10 @@ msgstr "Προτιμήστε μία μόνο στήλη ή κρατήστε τη
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "Προτιμήσεις"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "Απόρριψη όλων"
 msgid "Rejected"
 msgstr "Απορρίφθηκε"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "Απαντήστε στην προσφορά"
 msgid "Reply to the offer by {0}"
 msgstr "Απαντήστε στην προσφορά έως {0}"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Αιτήματα ανά λειτουργία, τελευταίες 30 ημέρες"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "Δοκιμάζω πάλι"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "Κριτική"
@@ -6869,8 +6940,13 @@ msgstr "Κατάσταση"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "Δεξιότητες"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "Κάποιο κείμενο του βιογραφικού παραλεί
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "Ορισμένα συστήματα χειρίζονται εσφαλμένα τις εικόνες και οι φωτογραφίες αποθαρρύνονται σε ορισμένες χώρες."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "Οι σελίδες είναι εικόνες, χωρίς κείμενο
 msgid "The passwords don't match."
 msgstr "Οι κωδικοί πρόσβασης δεν ταιριάζουν."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "Το κείμενο της αγγελίας ή η ανακτηθείσα σελίδα. Οι σύνδεσμοι πηγαίνουν επίσης στον αναγνώστη και στον ιστότοπο που διαβάζεται."
@@ -7467,6 +7551,10 @@ msgstr "Η κορυφή της πρώτης σελίδας δεν μοιάζει
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "Η έκδοση διαγράφηκε. Το βιογραφικό παραμένει όπως είναι τώρα."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "Θέμα"
@@ -7482,6 +7570,10 @@ msgstr "Δεν υπάρχει σύνδεσμος προς προφίλ, portfoli
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "Δεν υπάρχει παράγραφος περίληψης."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

@@ -18,6 +18,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { PdfDamagedError, PdfPasswordRequiredError, PdfTooLargeError, PdfUnreadableError } from "./extract-client";
 import { getPdfCategoryLabel, getPdfFindingMessage } from "./messages";
 import { savePendingImport, takePendingImport } from "./pending-import";
+import { ParserComparison } from "./report/compatibility";
 import { JdCoverage } from "./report/jd-coverage";
 import { runAtsCheck } from "./run-ats-check";
 import { useStartDocument } from "@/features/documents/use-start-document";
@@ -200,6 +201,8 @@ type IdleProps = {
 
 function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 	const id = useId();
+	// React replaces the prerendered form. Keep it read-only until it can preserve a pasted posting.
+	const interactive = useIsClient();
 	const input = useRef<HTMLInputElement>(null);
 	const { dragging, dropProps } = useFileDrop(onFile);
 	const [sampleError, setSampleError] = useState<string>();
@@ -306,11 +309,12 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 			<div className="mt-[22px] flex flex-col gap-1.5">
 				<label htmlFor={id} className="flex justify-between gap-2 text-[13px]/[18px] font-medium text-ink-2">
 					<Trans>
-						Job posting <span className="text-xs/4 font-normal text-ink-3">optional · adds a keyword match</span>
+						Job posting <span className="text-xs/4 font-normal text-ink-3">optional · compares skills and terms</span>
 					</Trans>
 				</label>
 				<Textarea
 					id={id}
+					disabled={!interactive}
 					rows={2}
 					maxLength={MAX_POSTING}
 					value={posting}
@@ -639,6 +643,7 @@ function Result({ result, file, signedIn, importError, onFix, onFile, onReset }:
 					<span className="t-mono text-ink-3 max-xl:hidden">
 						<Trans>What a parser reads</Trans>
 					</span>
+					{report.simulation && <ParserComparison simulation={report.simulation} />}
 					<ParsedText text={result.fullText} findings={issues} />
 				</div>
 			</section>

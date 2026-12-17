@@ -5339,6 +5339,10 @@ msgstr "Stĺpce"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "Stĺpce sa priradia za vás. Pred uložením priradenie skontrolujte."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Stĺpce môžu zakódovať text poradia, v ktorom sa číta."
@@ -8254,6 +8258,7 @@ msgstr "Redakčný"
 msgid "Edits go to a copy, never to this resume."
 msgstr "Úpravy idú do kópie, nikdy do tohto životopisu."
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "Efektívny"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "Zamestnávateľ"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "Balík pre formulár zamestnávateľa"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "Ukončiť režim zaostrenia"
 msgid "Expected"
 msgstr "Očakávané"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "Menej stĺpcov"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "Menej požiadaviek na podporu zatiaľ nepodopiera žiadne číslo. Podajte to ako niečo, čo ste spozorovali."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "Formátovanie"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "nájdené"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "Pracovná ponuka (voliteľné)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "Pracovná ponuka <0>voliteľné · pridá zhodu kľúčových slov</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "Mojou úlohou bolo zistiť prečo, bez pridania práce podpore."
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "Pred rozhodnutím nie sú žiadne otázky."
 msgid "No recorded answers are available."
 msgstr "Nie sú dostupné žiadne zaznamenané odpovede."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "Zatiaľ žiadne odpovede"
@@ -13414,6 +13438,7 @@ msgstr "Nie pre mňa"
 msgid "not found"
 msgstr "nenašiel sa"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "Nenájdené"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "Súčasť každého verejného odkazu. Staré odkazy po zmene fungujú ešte 30 dní."
@@ -14809,6 +14839,7 @@ msgstr "Za rok"
 msgid "Persian"
 msgstr "Perzština"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "Predvoľby"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "Preferencie · čo hľadáte"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "odmietnuté"
 msgid "Rejected"
 msgstr "Odmietnuté"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "Vzťah"
@@ -16560,6 +16603,10 @@ msgstr "Na ponuku odpovedzte do {0} · {deadlineRelative}. Odosielate zo svojho 
 msgid "Report a bug"
 msgstr "Nahlásiť chybu"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "Požadovaná suma"
@@ -16572,6 +16619,10 @@ msgstr "Požadovaná mzda"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "Vyžadovať heslo"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "Vráťte sa do aplikácie a skúste to znova."
 msgid "Reuse scope"
 msgstr "Rozsah opätovného použitia"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "Veľkosť"
 msgid "Skill"
 msgstr "Zručnosť"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "Zručnosti"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "Niektoré systémy nesprávne narábajú s obrázkami a v niektorých kr
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "Niektoré systémy rozpoznávajú iba odkazy, ktoré začínajú https://. Tento sa číta ako obyčajný text: „{value}“."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "Verzia odoslaná do {company} dňa {sentOn} · nikdy sa nezmení"
 msgid "The Word document's text."
 msgstr "Text dokumentu Word."
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "Tieto úpravy pochádzajú z obdobia, keď asistent ešte nezaznamenáva
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "Tieto úpravy využívajú inzerát, preto sa uložia do kópie tohto životopisu vytvorenej pre danú ponuku. Skopírujte ho pre ponuku a opýtajte sa znova tam; tento životopis zostane nezmenený."
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

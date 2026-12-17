@@ -277,6 +277,12 @@ msgstr "{1} पैकी {0} उत्तीर्ण"
 msgid "{0} of {1} requirements have evidence"
 msgstr "{1} पैकी {0} अटींना पुरावा आहे"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{0} पैकी {1} संज्ञा सापडल्या"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "रंग बदलला"
 msgid "Columns"
 msgstr "स्तंभ"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "स्तंभ क्रमाने वाचलेला मजकूर स्क्रॅम्बल करू शकतात."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "संपादन सत्र"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "शिक्षण"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "शिक्षण · कौशल्ये · भाषा"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "ईमेल, फोन, दुवे"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "निर्यात करताना सर्व फाँट्स एम्बेड करा, जेणेकरून अक्षरे तुम्ही उद्देशलेल्या पद्धतीने दिसतील."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "प्रत्येक संपादन सत्र जतन ह�
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "अनुभव"
 
@@ -3360,6 +3377,10 @@ msgstr "विसरलेली तथ्ये"
 msgid "Form answers"
 msgstr "फॉर्म उत्तरे"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "नमस्कार {0},"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "लपवलेले"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "लपवा"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "जॉब लिंक किंवा जॉब पोस्टिंग मजकूर"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "नोकरी जुळली"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "जॉब पोस्टिंग (पर्यायी)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "आवश्यक"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "नाव"
@@ -4849,6 +4884,10 @@ msgstr "फोन नंबर सापडला नाही."
 msgid "No proposed edits yet."
 msgstr "अजून सुचवलेले बदल नाहीत."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "अजून आलेखासाठी प्रतिसाद नाहीत"
@@ -4948,6 +4987,11 @@ msgstr "तुलनेसाठी पुरेसे अर्ज अजून
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "माझ्यासाठी नाही"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "सापडले नाही"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "कागद बदलला"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Parcel & Co. ला 3 कार्यालयीन दिवस हवेत; तुमची मर्यादा 2 आहे."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "अंशतः समर्थित"
@@ -5467,6 +5516,7 @@ msgstr "लोक"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "फोन"
@@ -5585,6 +5635,10 @@ msgstr "एकच स्तंभ पसंत करा, किंवा सा
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "प्राधान्ये"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "सर्व नाकारा"
 msgid "Rejected"
 msgstr "नाकारले"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "ऑफरला उत्तर द्या"
 msgid "Reply to the offer by {0}"
 msgstr "ऑफरला {0} पर्यंत उत्तर द्या"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "वैशिष्ट्यानुसार विनंत्या, मागील 30 दिवस"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "पुन्हा प्रयत्न करा"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "पुनरावलोकन करा"
@@ -6869,8 +6940,13 @@ msgstr "परिस्थिती"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "कौशल्ये"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "रेझ्युमेमधील काही मजकूर वग
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "काही प्रणाली प्रतिमा चुकीच्या पद्धतीने हाताळतात आणि काही देशांमध्ये फोटोंना परावृत्त केले जाते."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "पाने प्रतिमा आहेत, त्यांच्�
 msgid "The passwords don't match."
 msgstr "पासवर्ड जुळत नाहीत."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "पोस्टिंगचा मजकूर किंवा मिळालेले पृष्ठ. दुवेही वाचकाकडे आणि वाचल्या जाणाऱ्या साइटकडे जातात."
@@ -7467,6 +7551,10 @@ msgstr "पहिल्या पानाचा वरचा भाग ना�
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "आवृत्ती हटवली जाईल. सध्याचा रेझ्युमे बदलणार नाही."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "थीम"
@@ -7482,6 +7570,10 @@ msgstr "प्रोफाइल, पोर्टफोलिओ किंवा
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "सारांश परिच्छेद नाही."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

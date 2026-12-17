@@ -8,7 +8,7 @@ import {
 } from "@reactive-resume/resume/ats-pdf";
 import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { publicProcedure, protectedProcedure } from "../../context";
-import { jobTermSchema, pdfCheckSchema } from "../../dto/pdf-check";
+import { jobTermSchema, pdfCheckSchema, skillGapSchema } from "../../dto/pdf-check";
 import { pdfAnalysisRateLimit } from "../../middleware/rate-limit";
 import { extractPdf } from "./pdf-analysis";
 import { resumeService } from "./service";
@@ -63,7 +63,8 @@ export const checkPdf = publicProcedure
 		}),
 	)
 	.use(pdfAnalysisRateLimit)
-	.handler(async ({ input, signal }) => {
+	.handler(async ({ input, signal, context }) => {
+		context.resHeaders?.set("Cache-Control", "private, no-store");
 		const raw = await extractPdf(input.file, signal);
 		return {
 			...analyzePdfResume(raw, input.jobDescription ? { jobDescription: input.jobDescription } : {}),
@@ -79,7 +80,7 @@ export const matchResume = protectedProcedure
 		operationId: "createResumeJobMatch",
 		summary: "Match resume terms to a job posting",
 		description:
-			"Runs the editor's deterministic term matching and respects terms hidden on this resume. No AI provider is needed.",
+			"Reports term coverage and ranked skill gaps, respecting terms hidden on this resume. No external provider receives the job posting.",
 	})
 	.input(
 		z.object({
@@ -101,6 +102,7 @@ export const matchResume = protectedProcedure
 	)
 	.output(
 		z.object({
+			skillGaps: z.array(skillGapSchema),
 			found: z.array(jobTermSchema.extend({ label: z.string() })),
 			missing: z.array(jobTermSchema.extend({ label: z.string() })),
 			total: z.number(),
@@ -108,14 +110,16 @@ export const matchResume = protectedProcedure
 	)
 	.handler(async ({ input, context }) => {
 		const { data } = await resumeService.getById({ id: input.id, userId: context.user.id });
+		context.resHeaders?.set("Cache-Control", "private, no-store");
 		const hidden = new Set(data.metadata.check?.hiddenTerms ?? []);
-		const terms = matchJobDescription({
+		const report = matchJobDescription({
 			jobDescription: input.jobDescription,
 			resumeText: buildMarkdown(data),
 			company: input.company,
 			location: input.location,
-		})
-			.terms.filter((term) => !hidden.has(term.term))
+		});
+		const terms = report.terms
+			.filter((term) => !hidden.has(term.term))
 			.map((term) => ({
 				...term,
 				label:
@@ -124,6 +128,7 @@ export const matchResume = protectedProcedure
 						.find(Boolean) ?? term.term,
 			}));
 		return {
+			skillGaps: (report.skillGaps ?? []).filter((gap) => !hidden.has(gap.key)),
 			found: terms.filter((term) => term.resumeCount > 0),
 			missing: terms.filter((term) => term.resumeCount === 0),
 			total: terms.length,

@@ -22,6 +22,7 @@ import { type CheckIssue, buildIssues, categoryName, openLine, verdictLabel } fr
 import { type MatchedTerm, useJobMatch } from "./job-match";
 import { useCheckReport } from "./report";
 import { useApplications, usePDFATSCheck, useResumeStore } from "@/data";
+import { ParserComparison, SkillGaps } from "@/features/public/ats-compatibility";
 import { pageRenderer } from "@/render/page-renderer";
 import {
 	BigNumber,
@@ -100,6 +101,8 @@ export function CheckScreen() {
 	const word = useSaveWord();
 	const { report, verdict } = useCheckReport(data ?? undefined);
 	const pdfCheck = usePDFATSCheck();
+	const [checkedData, setCheckedData] = useState<ResumeData | null>(null);
+	const [showParser, setShowParser] = useState(false);
 	const applications = useApplications();
 	const [view, setView] = useState<View3>(
 		params.view === "job" ? "job" : params.view === "writing" ? "writing" : "issues",
@@ -163,6 +166,8 @@ export function CheckScreen() {
 				name: "resume.pdf",
 				signal: new AbortController().signal,
 			});
+			setCheckedData(data);
+			setShowParser(false);
 			const problems = result.report.findings?.length ?? 0;
 			showToast({
 				message: problems
@@ -262,6 +267,17 @@ export function CheckScreen() {
 					onPress={pdfCheck.isPending ? undefined : () => void checkPdf()}
 				/>
 			</View>
+			{checkedData === data && pdfCheck.data?.report.simulation && (
+				<View style={{ paddingHorizontal: 24, paddingTop: 16, gap: 12 }}>
+					<TextLink label={showParser ? t`Hide` : t`Parser simulator`} onPress={() => setShowParser(!showParser)} />
+					{showParser && (
+						<>
+							<ParserComparison simulation={pdfCheck.data.report.simulation} />
+							<Text variant="prose">{pdfCheck.data.fullText}</Text>
+						</>
+					)}
+				</View>
+			)}
 		</>
 	);
 
@@ -305,6 +321,11 @@ export function CheckScreen() {
 					<ListRow title={t`Paste a job posting…`} trailing="caret" last onPress={() => setPasting("")} />
 				</View>
 			)}
+			{result?.skillGaps?.length ? (
+				<View style={{ paddingTop: 16, paddingHorizontal: 24 }}>
+					<SkillGaps gaps={result.skillGaps} />
+				</View>
+			) : null}
 			{match.reading || match.loading ? (
 				<View style={{ paddingTop: 16, paddingHorizontal: 24, flexDirection: "row", alignItems: "center", gap: 8 }}>
 					<Spinner />

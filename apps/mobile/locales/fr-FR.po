@@ -277,6 +277,12 @@ msgstr "{0} sur {1} réussies"
 msgid "{0} of {1} requirements have evidence"
 msgstr "{0} exigences sur {1} sont étayées"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{0} termes trouvés sur {1}"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "Couleur modifiée"
 msgid "Columns"
 msgstr "Colonnes"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Les colonnes peuvent brouiller le texte de la commande qui est lu."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "Séance d'édition"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "Formation"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "Formation · Compétences · Langues"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "E-mail, téléphone, liens"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Intégrez toutes les polices lors de l'export, afin que les caractères s'affichent comme prévu."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "Chaque session de modification est conservée."
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "Expérience"
 
@@ -3360,6 +3377,10 @@ msgstr "Faits oubliés"
 msgid "Form answers"
 msgstr "Réponses du formulaire"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "Bonjour {0},"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "Masqué"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "Masquer"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "Lien vers l'offre d'emploi ou texte d'offre d'emploi"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "Correspondance emploi"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "Offre d'emploi (facultatif)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "Indispensable"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "Nom"
@@ -4849,6 +4884,10 @@ msgstr "Aucun numéro de téléphone n'a été trouvé."
 msgid "No proposed edits yet."
 msgstr "Aucune modification proposée pour le moment."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "Pas encore de réponses à représenter"
@@ -4948,6 +4987,11 @@ msgstr "Pas encore assez de candidatures à comparer : il en faut 3 de chaque."
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Pas pour moi"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "Introuvable"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "Format de papier modifié"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Parcel & Co. demande 3 jours au bureau, au-delà de votre limite de 2."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "Partiellement étayé"
@@ -5467,6 +5516,7 @@ msgstr "Personnes"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "Téléphone"
@@ -5585,6 +5635,10 @@ msgstr "Préférez une colonne unique, ou limitez la colonne latérale à des li
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "Préférences"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "Tout rejeter"
 msgid "Rejected"
 msgstr "Rejeté"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "Répondre à l'offre"
 msgid "Reply to the offer by {0}"
 msgstr "Répondre à l’offre avant le {0}"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Requêtes par fonctionnalité, 30 derniers jours"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "Réessayer"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "Revoir"
@@ -6869,8 +6940,13 @@ msgstr "Situation"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "Compétences"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "Une partie du texte du CV a été omise ; ajoutez vous-même d'autres f
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "Certains systèmes gèrent mal les images et les photos sont déconseillées dans certains pays."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "Les pages sont des images, sans texte derrière elles."
 msgid "The passwords don't match."
 msgstr "Les mots de passe ne correspondent pas."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "Le texte de l'offre ou la page récupérée. Les liens vont aussi au lecteur et au site lu."
@@ -7467,6 +7551,10 @@ msgstr "Le haut de la première page ne ressemble pas à un nom."
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "La version est supprimée. Le CV actuel reste inchangé."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "Thème"
@@ -7482,6 +7570,10 @@ msgstr "Il n'y a aucun lien vers un profil, un portfolio ou un dépôt."
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "Il n'y a pas de paragraphe de résumé."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

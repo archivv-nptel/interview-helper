@@ -5339,6 +5339,10 @@ msgstr "አምዶች"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "ዓምዶች ለእርስዎ ይዛመዳሉ። ምንም ነገር ከመቀመጡ በፊት ማዛመዱን ያረጋግጡ።"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "ዓምዶች የተነበበውን የትዕዛዝ ጽሑፍ ሊያበላሹ ይችላሉ።"
@@ -8254,6 +8258,7 @@ msgstr "ኤዲቶሪያል"
 msgid "Edits go to a copy, never to this resume."
 msgstr "ማስተካከያዎች ወደ ቅጂ ይሄዳሉ፣ ወደዚህ የስራ ልምድ ማስረጃ በጭራሽ አይሄዱም።"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "ቀልጣፋ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "አሠሪ"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "የአሠሪ ቅጽ ጥቅል"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "ከትኩረት ሁነታ ውጣ"
 msgid "Expected"
 msgstr "የሚጠበቅ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "ያነሱ ዓምዶች"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "የድጋፍ ጥያቄዎች መቀነስ እስካሁን በቁጥር አልተደገፈም። ያስተዋሉት ነገር አድርገው ይግለጹት።"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "በመቅረጽ ላይ"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "ተገኝቷል"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "የሥራ ማስታወቂያ (አማራጭ)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "የሥራ ማስታወቂያ <0>አማራጭ · የቁልፍ ቃል ተዛማጅነት ያክላል</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "የእኔ ኃላፊነት የድጋፍ ሥራ ሳልጨምር ምክን�
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "ከመወሰንዎ በፊት የሚጠየቁ ጥያቄዎች የሉም�
 msgid "No recorded answers are available."
 msgstr "የተመዘገቡ መልሶች የሉም።"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "እስካሁን ምላሾች የሉም"
@@ -13414,6 +13438,7 @@ msgstr "ለእኔ አይደለም"
 msgid "not found"
 msgstr "አልተገኘም።"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "አልተገኘም"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "የእያንዳንዱ ይፋዊ አገናኝ አካል ነው። ከለውጥ በኋላ የቀድሞ አገናኞች ለ30 ቀናት መሥራታቸውን ይቀጥላሉ።"
@@ -14809,6 +14839,7 @@ msgstr "በዓመት"
 msgid "Persian"
 msgstr "ፐርሲያንኛ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "ምርጫዎች"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "ምርጫዎች · የሚፈልጉት"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "ውድቅ ተደርጓል"
 msgid "Rejected"
 msgstr "ውድቅ ተደርጓል"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "ግንኙነት"
@@ -16560,6 +16603,10 @@ msgstr "ለቅናሹ እስከ {0} ይመልሱ · {deadlineRelative}። ከራ�
 msgid "Report a bug"
 msgstr "ስህተት ያሳውቁ"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "የተጠየቀው መጠን"
@@ -16572,6 +16619,10 @@ msgstr "የተጠየቀው ደመወዝ"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "የይለፍ ቃል ጠይቅ"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "ወደ ማመልከቻው ይመለሱ እና እንደገና ይሞክ�
 msgid "Reuse scope"
 msgstr "የእንደገና አጠቃቀም ወሰን"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "መጠን"
 msgid "Skill"
 msgstr "ችሎታ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "ችሎታዎች"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "አንዳንድ ስርዓቶች ምስሎችን በተሳሳተ መን�
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "አንዳንድ ስርዓቶች በhttps:// የሚጀምሩ አገናኞችን ብቻ ያውቃሉ። ይህኛው እንደ ተራ ጽሑፍ ይነበባል፦ “{value}”።"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "በ{sentOn} ለ{company} የተላከው ስሪት · በጭራሽ አ�
 msgid "The Word document's text."
 msgstr "የWord ሰነዱ ጽሑፍ።"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "እነዚህ ማስተካከያዎች ረዳቱ የትኛውን የሥ�
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "እነዚህ ማስተካከያዎች የሥራ ማስታወቂያ ይጠቀማሉ፤ ስለዚህ ለዚያ ሥራ ወደተሰራ የዚህ የስራ ልምድ ማስረጃ ቅጂ ይሄዳሉ። ለሥራው ይቅዱት እና እዚያ እንደገና ይጠይቁ፤ ይህ የስራ ልምድ ማስረጃ ሳይቀየር ይቆያል።"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

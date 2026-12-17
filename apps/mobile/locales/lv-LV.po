@@ -277,6 +277,12 @@ msgstr "{0} no {1} izturēti"
 msgid "{0} of {1} requirements have evidence"
 msgstr "{0} no {1} prasībām ir pierādījumi"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "Atrasti {0} no {1} terminiem"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "Krāsa mainīta"
 msgid "Columns"
 msgstr "Kolonnas"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Kolonnas var kodēt, lai teksts tiek nolasīts."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "Rediģēšanas sesija"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "Izglītība"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "Izglītība · Prasmes · Valodas"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "E-pasts, tālrunis, saites"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "Eksportējot iegultiet visus fontus, lai rakstzīmes tiktu attēlotas tā, kā iecerēts."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "Katra rediģēšanas sesija tiek paturēta."
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "Pieredze"
 
@@ -3360,6 +3377,10 @@ msgstr "Aizmirstie fakti"
 msgid "Form answers"
 msgstr "Formulāra atbildes"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "Sveiki, {0},"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "Slēpts"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "Paslēpt"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "Darba saite vai darba sludinājuma teksts"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "Darba sakritība"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "Darba sludinājums (neobligāts)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "Obligāti"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "Nosaukums"
@@ -4849,6 +4884,10 @@ msgstr "Tālruņa numurs nav atrasts."
 msgid "No proposed edits yet."
 msgstr "Vēl nav ieteiktu labojumu."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "Vēl nav atbilžu, ko attēlot diagrammā"
@@ -4948,6 +4987,11 @@ msgstr "Pagaidām nav pietiekami daudz pieteikumu salīdzināšanai: nepiecieša
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "Ne man"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "Nav atrasts"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "Papīrs mainīts"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Parcel & Co. prasa 3 biroja dienas, kas pārsniedz jūsu 2 dienu robežu."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "Daļēji pamatots"
@@ -5467,6 +5516,7 @@ msgstr "Cilvēki"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "Tālrunis"
@@ -5585,6 +5635,10 @@ msgstr "Dodiet priekšroku vienai kolonnai vai izmantojiet sānu kolonnu tikai �
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "Preferences"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "Noraidīt visus"
 msgid "Rejected"
 msgstr "Noraidīts"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "Atbildēt uz piedāvājumu"
 msgid "Reply to the offer by {0}"
 msgstr "Atbildēt uz piedāvājumu līdz {0}"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "Pieprasījumi pēc funkcijas, pēdējās 30 dienas"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "Mēģināt vēlreiz"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "Pārskats"
@@ -6869,8 +6940,13 @@ msgstr "Situācija"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "Prasmes"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "Daļa CV teksta netika iekļauta; citus faktus pievienojiet paši."
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "Dažas sistēmas nepareizi apstrādā attēlus, un dažās valstīs fotoattēli nav ieteicami."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "Lapas ir attēli bez teksta aiz tiem."
 msgid "The passwords don't match."
 msgstr "Paroles nesakrīt."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "Sludinājuma teksts vai iegūtā lapa. Saites nonāk arī pie lasītāja un lasāmās vietnes."
@@ -7467,6 +7551,10 @@ msgstr "Pirmās lapas augšdaļa neizskatās pēc vārda."
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "Versija tiek dzēsta. Pašreizējais CV nemainās."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "Tēma"
@@ -7482,6 +7570,10 @@ msgstr "Nav saites uz profilu, portfolio vai repozitoriju."
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "Nav kopsavilkuma rindkopas."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

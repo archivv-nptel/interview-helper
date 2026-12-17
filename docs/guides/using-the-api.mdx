@@ -182,6 +182,8 @@ curl "https://resume.example.com/api/openapi/resumes/RESUME_ID/exports/docx" \
 
 Exports accept `pdf`, `docx`, `md` or `json` and return a downloadable file. They enforce document ownership. The public checker accepts a multipart `file` (PDF, maximum 25 MB) and optional `jobDescription` text. It stores nothing, examines at most 30 pages and reports truncation or skipped checks. Parsing has a 45-second deadline. Hosting-provider request limits still apply.
 
+PDF checks return a `simulation` with Workday and Greenhouse estimates for seven fields. Values are `found`, `review` or `missing`. Check `partial` before interpreting missing fields. The optional `jd.skillGaps` list and the saved resume job match's `skillGaps` list include each skill's priority and related skills found in the resume. These local heuristics never contact a vendor. A direct API call sends the supplied posting to the server, so omit personal details.
+
 ## Pagination and partial updates
 
 Collection endpoints support `limit` (1–100) and `offset` (zero-based). For existing array responses, omitting both preserves the complete array for compatibility. Supplying only `offset` selects a page size of 20. The `X-Total-Count` header reports the total before slicing; paginated responses also include `X-Limit` and `X-Offset`. The cover-letter list retains its existing `{ items, total }` response and default pagination.

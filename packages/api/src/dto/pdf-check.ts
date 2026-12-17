@@ -1,5 +1,5 @@
 import z from "zod";
-import { PDF_ATS_RULE_CODES } from "@reactive-resume/resume/ats-pdf";
+import { parserFields, PDF_ATS_RULE_CODES } from "@reactive-resume/resume/ats-pdf";
 const severity = z.enum(["blocker", "warning", "tip"]);
 const category = z.enum(["parseability", "layout", "sections", "contact", "dates", "content"]);
 const code = z.enum(PDF_ATS_RULE_CODES);
@@ -22,7 +22,15 @@ export const jobTermSchema = z.object({
 	resumeCount: z.number(),
 	weight: z.number(),
 });
+const parserProfile = z.record(z.enum(parserFields), z.enum(["found", "review", "missing"]));
+export const skillGapSchema = z.object({
+	key: z.string(),
+	skill: z.string(),
+	priority: z.enum(["required", "requested", "preferred"]),
+	related: z.array(z.string()).readonly(),
+});
 const jd = z.object({
+	skillGaps: z.array(skillGapSchema).readonly().optional(),
 	terms: z.array(jobTermSchema).readonly(),
 	matchedTerms: z.array(z.string()).readonly(),
 	missingTerms: z.array(z.string()).readonly(),
@@ -33,6 +41,15 @@ const jd = z.object({
 	documentHasHiddenText: z.boolean(),
 });
 export const pdfCheckSchema = z.object({
+	simulation: z
+		.object({
+			workday: parserProfile,
+			greenhouse: parserProfile,
+			partial: z.boolean(),
+			columns: z.boolean(),
+		})
+		.optional()
+		.describe("Heuristic field extraction estimates. No candidate score or vendor call."),
 	version: z.literal(1),
 	score: z.number(),
 	cappedBy: z.array(code).readonly(),

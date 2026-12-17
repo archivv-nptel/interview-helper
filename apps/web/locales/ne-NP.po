@@ -5339,6 +5339,10 @@ msgstr "स्तम्भहरू"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "स्तम्भहरू तपाईंका लागि मिलाइन्छन्। केही सुरक्षित हुनुअघि मिलान जाँच्नुहोस्।"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "स्तम्भहरूले क्रम पाठ पढिएको छ भनी गर्न सक्छन्।"
@@ -8254,6 +8258,7 @@ msgstr "सम्पादकीय"
 msgid "Edits go to a copy, never to this resume."
 msgstr "सम्पादनहरू प्रतिलिपिमा जान्छन्, यो बायोडाटामा कहिल्यै होइन।"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "दक्ष"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "नियोक्ता"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "नियोक्ता फारम प्याकेट"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "फोकस मोडबाट बाहिर निस्कनुह
 msgid "Expected"
 msgstr "अपेक्षित"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "कम स्तम्भ"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "कम सपोर्ट टिकटलाई अझै कुनै सङ्ख्याको आधार छैन। यसलाई तपाईंले देख्नुभएको कुराको रूपमा भन्नुहोस्।"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "ढाँचा"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "भेटियो"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "काम पोस्टिङ (वैकल्पिक)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "जागिर पोस्टिङ <0>ऐच्छिक · कुञ्जीशब्द मिलान थप्छ</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "मेरो काम सपोर्टको काम नबढा�
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "निर्णय गर्नुअघि सोध्ने प्र
 msgid "No recorded answers are available."
 msgstr "रेकर्ड गरिएका उत्तरहरू उपलब्ध छैनन्।"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "अझै जवाफ छैन"
@@ -13414,6 +13438,7 @@ msgstr "मेरो लागि होइन"
 msgid "not found"
 msgstr "फेला परेन"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "भेटिएन"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "हरेक सार्वजनिक लिङ्कको भाग। पुराना लिङ्कहरू परिवर्तनपछि 30 दिनसम्म काम गरिरहन्छन्।"
@@ -14809,6 +14839,7 @@ msgstr "प्रति वर्ष"
 msgid "Persian"
 msgstr "फारसी"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "प्राथमिकताहरू"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "प्राथमिकताहरू · तपाईं के खोज्दै हुनुहुन्छ"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "अस्वीकार गरियो"
 msgid "Rejected"
 msgstr "अस्वीकार गरियो"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "सम्बन्ध"
@@ -16560,6 +16603,10 @@ msgstr "{0} सम्म प्रस्तावको जवाफ दिन�
 msgid "Report a bug"
 msgstr "बग रिपोर्ट गर्नुहोस्"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "अनुरोध गरिएको रकम"
@@ -16572,6 +16619,10 @@ msgstr "अनुरोध गरिएको तलबानी"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "पासवर्ड चाहिन्छ"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "आवेदनमा फर्केर फेरि प्रयास
 msgid "Reuse scope"
 msgstr "पुनः प्रयोग कार्यक्षेत्र"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "आकार"
 msgid "Skill"
 msgstr "सीप"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "सीपहरू"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "केही प्रणालीहरूले तस्बिरह�
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "केही प्रणालीहरूले https://. बाट सुरु हुने लिङ्कहरू मात्र चिन्ने यो एउटा सादा पाठको रूपमा पढ्छ: \"{value}\"।"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "{sentOn} मा {company} लाई पठाइएको संस्�
 msgid "The Word document's text."
 msgstr "Word कागजातको पाठ।"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "यी सम्पादनहरू सहायकले कुन �
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "यी सम्पादनहरूले जागिर पोस्टिङ प्रयोग गर्छन्, त्यसैले तिनी त्यो कामका लागि बनाइएको यो बायोडाटाको प्रतिलिपिमा जान्छन्। त्यो कामका लागि प्रतिलिपि बनाएर त्यही फेरि सोध्नुहोस्; यो बायोडाटा अपरिवर्तित रहन्छ।"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."

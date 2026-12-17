@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import { pdfVerdict } from "@reactive-resume/resume/ats-pdf";
+import { ParserComparison, SkillGaps } from "./ats-compatibility";
 import { getPdfFindingMessage } from "./ats-messages";
 import { usePDFATSCheck } from "@/data";
 import {
@@ -15,6 +16,7 @@ import {
 	PushScreen,
 	SectionHeading,
 	Text,
+	TextField,
 	WorkingLabel,
 	haptic,
 } from "@/ui";
@@ -26,6 +28,7 @@ export function ATSCheckerScreen() {
 	const active = useRef(true);
 	const [error, setError] = useState<string | null>(null);
 	const [read, setRead] = useState(false);
+	const [posting, setPosting] = useState("");
 	useEffect(
 		() => () => {
 			active.current = false;
@@ -51,7 +54,7 @@ export function ATSCheckerScreen() {
 			controller.current = request;
 			setError(null);
 			try {
-				await check.mutateAsync({ uri: file.uri, name: file.name, signal: request.signal });
+				await check.mutateAsync({ uri: file.uri, name: file.name, posting, signal: request.signal });
 				if (active.current) haptic("success");
 			} catch (e) {
 				if (active.current && !request.signal.aborted) {
@@ -67,6 +70,19 @@ export function ATSCheckerScreen() {
 	const verdict = report ? pdfVerdict(report).verdict : null;
 	return (
 		<PushScreen title={t`ATS checker`} subtitle={t`See how hiring software reads any resume. Nothing is saved.`}>
+			{!report && !check.isPending && (
+				<View style={{ padding: 24, gap: 8 }}>
+					<TextField
+						label={t`Job posting (optional)`}
+						multiline
+						minHeight={100}
+						maxLength={20000}
+						value={posting}
+						onChangeText={setPosting}
+					/>
+					<Text variant="ui" color="ink3">{t`The PDF goes to your server. The posting stays on this device.`}</Text>
+				</View>
+			)}
 			{report ? (
 				<View style={{ padding: 24, gap: 16 }}>
 					<Text variant="bigNumber">{report.score}</Text>
@@ -78,10 +94,36 @@ export function ATSCheckerScreen() {
 								: t`Hard for software to read`}
 					</Text>
 					<Text variant="body">{t`${report.passedChecks} checks passed · ${report.skippedChecks} couldn't run`}</Text>
-					<Button label={t`Choose another PDF`} onPress={() => void choose()} />
+					<Button
+						label={t`Choose another PDF`}
+						onPress={() => {
+							check.reset();
+							setRead(false);
+							setError(null);
+						}}
+					/>
+					{report.jd && (
+						<View style={{ gap: 8 }}>
+							<Text variant="heading">{t`Job match`}</Text>
+							<Text variant="body">{t`${report.jd.matchedCount} of ${report.jd.totalTerms} terms found`}</Text>
+							<SkillGaps gaps={report.jd.skillGaps} />
+							{report.jd.missingTerms.length > 0 && (
+								<>
+									<Text variant="label">{t`Not found`}</Text>
+									<Text variant="body">{report.jd.missingTerms.join(", ")}</Text>
+								</>
+							)}
+							{report.jd.documentHasHiddenText && (
+								<Text variant="body">{t`Hidden text may affect these matches.`}</Text>
+							)}
+						</View>
+					)}
 					<Button label={read ? t`Show issues` : t`What a parser reads`} onPress={() => setRead(!read)} />
 					{read ? (
-						<Text variant="prose">{check.data?.fullText}</Text>
+						<>
+							{report.simulation && <ParserComparison simulation={report.simulation} />}
+							<Text variant="prose">{check.data?.fullText}</Text>
+						</>
 					) : (
 						report.findings.map((finding, i) => {
 							const copy = getPdfFindingMessage(finding.code);

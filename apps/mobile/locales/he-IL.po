@@ -277,6 +277,12 @@ msgstr "{0} מתוך {1} עברו"
 msgid "{0} of {1} requirements have evidence"
 msgstr "ל־{0} מתוך {1} דרישות יש ראיות"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{0} מתוך {1} מונחים נמצאו"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "הצבע שונה"
 msgid "Columns"
 msgstr "עמודות"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "עמודות יכולות לערבב את סדר הקריאה של הטקסט."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "פגישת עריכה"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "השכלה"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "השכלה · כישורים · שפות"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "דוא״ל, טלפון, קישורים"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "הטבע את כל הגופנים בעת הייצוא, כדי שהתווים יוצגו כפי שהתכוונת."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "כל הפעלת עריכה נשמרת."
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "ניסיון"
 
@@ -3360,6 +3377,10 @@ msgstr "עובדות שנשכחו"
 msgid "Form answers"
 msgstr "תשובות לטופס"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "שלום {0},"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "מוסתר"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "להסתיר"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "קישור לעבודה או טקסט פרסום עבודה"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "התאמה לעבודה"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "מודעת דרושים (אופציונלי)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "חובה"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "שם"
@@ -4849,6 +4884,10 @@ msgstr "לא נמצא מספר טלפון."
 msgid "No proposed edits yet."
 msgstr "אין עדיין הצעות עריכה."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "אין עדיין תגובות להצגה בתרשים"
@@ -4948,6 +4987,11 @@ msgstr "אין עדיין מספיק מועמדויות להשוואה: נדרש
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "לא בשבילי"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "לא נמצא"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "הנייר השתנה"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Parcel & Co. מבקשת 3 ימי משרד, מעל המגבלה שלך של 2."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "נתמך חלקית"
@@ -5467,6 +5516,7 @@ msgstr "אנשים"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "טלפון"
@@ -5585,6 +5635,10 @@ msgstr "עדיף עמודה אחת, או שמור על העמודה הצדדית
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "העדפות"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "דחה הכול"
 msgid "Rejected"
 msgstr "נִדחֶה"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "השב להצעה"
 msgid "Reply to the offer by {0}"
 msgstr "תשובה להצעה עד {0}"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "בקשות לפי תכונה, 30 הימים האחרונים"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "נסה שוב"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "סְקִירָה"
@@ -6869,8 +6940,13 @@ msgstr "מצב"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "מיומנויות"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "חלק מהטקסט של קורות החיים הושמט; הוסיפו 
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "מערכות מסוימות מטפלות בצורה לא נכונה בתמונות, ותמונות לא מעודדות במדינות מסוימות."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "העמודים הם תמונות, ללא טקסט מאחוריהן."
 msgid "The passwords don't match."
 msgstr "הסיסמאות אינן תואמות."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "טקסט מודעת הדרושים או הדף שאוחזר. קישורים נשלחים גם לקורא ולאתר הנקרא."
@@ -7467,6 +7551,10 @@ msgstr "ראש העמוד הראשון לא נראה כמו שם."
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "הגרסה נמחקה. קורות החיים במצבם הנוכחי לא משתנים."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "ערכת עיצוב"
@@ -7482,6 +7570,10 @@ msgstr "אין קישור לפרופיל, לתיק עבודות או למאגר 
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "אין פסקת תקציר."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

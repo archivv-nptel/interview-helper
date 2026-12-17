@@ -277,6 +277,12 @@ msgstr "{0} از {1} موفق"
 msgid "{0} of {1} requirements have evidence"
 msgstr "برای {0} مورد از {1} شرط شواهد وجود دارد"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{0} از {1} عبارت پیدا شد"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "رنگ تغییر کرد"
 msgid "Columns"
 msgstr "ستون‌ها"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "ستون‌ها می‌توانند متن سفارشی را که در آن خوانده می‌شود، درهم بزنند."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "جلسه ویرایش"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "تحصیلات"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "تحصیلات · مهارت‌ها · زبان‌ها"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "ایمیل، تلفن، پیوندها"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "هنگام خروجی گرفتن همهٔ فونت‌ها را جاسازی کنید تا نویسه‌ها همان‌طور که می‌خواهید نمایش داده شوند."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "هر نشست ویرایش حفظ می‌شود."
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "تجربه"
 
@@ -3360,6 +3377,10 @@ msgstr "واقعیت‌های فراموش‌شده"
 msgid "Form answers"
 msgstr "پاسخ‌های فرم"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "سلام {0}،"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "پنهان"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "پنهان کردن"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "لینک کار یا متن آگهی استخدام"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "تطابق شغلی"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "آگهی شغلی (اختیاری)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "ضروری"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "نام"
@@ -4849,6 +4884,10 @@ msgstr "هیچ شماره تلفنی پیدا نشد."
 msgid "No proposed edits yet."
 msgstr "هنوز ویرایش پیشنهادی نیست."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "هنوز پاسخی برای نمودار نیست"
@@ -4948,6 +4987,11 @@ msgstr "برای مقایسه هنوز درخواست کافی نیست: ۳ مو
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "مناسب من نیست"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "پیدا نشد"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "کاغذ تغییر کرد"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Parcel & Co. سه روز حضور در دفتر می‌خواهد، بیشتر از سقف دو روز شما."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "تا حدی مستند"
@@ -5467,6 +5516,7 @@ msgstr "افراد"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "تلفن"
@@ -5585,6 +5635,10 @@ msgstr "تک‌ستون را ترجیح دهید، یا ستون کناری را
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "ترجیحات"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "رد کردن همه"
 msgid "Rejected"
 msgstr "رد شد"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "پاسخ به پیشنهاد"
 msgid "Reply to the offer by {0}"
 msgstr "پاسخ به پیشنهاد تا {0}"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "درخواست‌ها بر اساس قابلیت، ۳۰ روز گذشته"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "دوباره امتحان کنید"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "مرور کنید"
@@ -6869,8 +6940,13 @@ msgstr "موقعیت"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "مهارت‌ها"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "بخشی از متن رزومه کنار گذاشته شد؛ واقعی�
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "برخی از سیستم ها تصاویر را اشتباه مدیریت می کنند و در برخی کشورها از عکس ها جلوگیری می شود."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "صفحات تصویر هستند و متنی پشت آن‌ها نیست
 msgid "The passwords don't match."
 msgstr "گذرواژه‌ها مطابقت ندارند."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "متن آگهی یا صفحهٔ بازیابی‌شده. لینک‌ها هم به خواننده و سایتِ خوانده‌شده می‌روند."
@@ -7467,6 +7551,10 @@ msgstr "بالای صفحهٔ اول شبیه یک نام نیست."
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "نسخه حذف شد. وضعیت کنونی رزومه تغییری نمی‌کند."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "تم"
@@ -7482,6 +7570,10 @@ msgstr "هیچ لینکی به پروفایل، پورتفولیو یا مخزن
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "هیچ پاراگراف خلاصه‌ای وجود ندارد."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

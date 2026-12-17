@@ -2,6 +2,7 @@ import type { JdMatchReport, JdTermMatch } from "../types";
 import { canonicalize, surfaceFormsOf } from "./aliases";
 import { buildNgrams, isGenericWord, isKnownSkillForm, MAX_NGRAM_LENGTH } from "./ngrams";
 import { normalizeForMatching } from "./normalize";
+import { rankSkillGaps, withoutContactDetails } from "./skill-gaps";
 import { stemFreeText } from "./stem";
 import { splitIntoRuns, tokenize } from "./tokenize";
 
@@ -277,11 +278,9 @@ function skillJudge(posting: string) {
 	};
 }
 
-function collectJdTerms(options: JdMatchOptions): Map<string, JdTerm> {
-	const posting = options.jobDescription;
-	const excluded = excludedPhrases(posting, options);
+function collectJdTerms(posting: string, lines: string[], excluded: string[][]): Map<string, JdTerm> {
 	const isSkill = skillJudge(posting);
-	const runs = workLines(posting).flatMap((line) => splitIntoRuns(normalizeForMatching(line)));
+	const runs = lines.flatMap((line) => splitIntoRuns(normalizeForMatching(line)));
 	const piecesOf = runs.map((run) => cutPhrases(tokenize(run), excluded));
 	const pairs = new Map<string, number>();
 	for (const piece of piecesOf.flat())
@@ -424,11 +423,15 @@ function selectTerms(entries: readonly JdTerm[], maxTerms: number): JdTerm[] {
  * this particular posting's vocabulary appears in it.
  */
 export function matchJobDescription(options: JdMatchOptions): JdMatchReport {
-	const jdTerms = collectJdTerms(options);
+	const jobDescription = withoutContactDetails(options.jobDescription);
+	const resumeText = withoutContactDetails(options.resumeText);
+	const lines = workLines(jobDescription);
+	const excluded = excludedPhrases(jobDescription, options);
+	const jdTerms = collectJdTerms(jobDescription, lines, excluded);
 	const selected = selectTerms([...jdTerms.values()], options.maxTerms ?? DEFAULT_MAX_TERMS);
 
-	const resumeCounts = countResumeNgrams(options.resumeText);
-	const resumeTokenCount = splitIntoRuns(normalizeForMatching(options.resumeText)).reduce(
+	const resumeCounts = countResumeNgrams(resumeText);
+	const resumeTokenCount = splitIntoRuns(normalizeForMatching(resumeText)).reduce(
 		(total, run) => total + tokenize(run).length,
 		0,
 	);
@@ -447,6 +450,7 @@ export function matchJobDescription(options: JdMatchOptions): JdMatchReport {
 
 	return {
 		terms,
+		skillGaps: rankSkillGaps(lines, resumeText, excluded),
 		matchedTerms: matched.map((term) => term.term),
 		missingTerms: terms.filter((term) => term.resumeCount === 0).map((term) => term.term),
 		totalTerms: terms.length,

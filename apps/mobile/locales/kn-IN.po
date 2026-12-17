@@ -277,6 +277,12 @@ msgstr "{1} ರಲ್ಲಿ {0} ಯಶಸ್ವಿ"
 msgid "{0} of {1} requirements have evidence"
 msgstr "{1} ಅವಶ್ಯಕತೆಗಳಲ್ಲಿ {0} ಕ್ಕೆ ಸಾಕ್ಷ್ಯವಿದೆ"
 
+#. placeholder {0}: report.jd.matchedCount
+#. placeholder {1}: report.jd.totalTerms
+#: src/features/public/ats.tsx
+msgid "{0} of {1} terms found"
+msgstr "{0} ಪದಗಳಲ್ಲಿ {1} ಕಂಡುಬಂದಿವೆ"
+
 #. placeholder {0}: current + 1
 #: src/ui/SnapCarousel.tsx
 msgid "{0} of {count}"
@@ -1838,6 +1844,10 @@ msgstr "ಬಣ್ಣ ಬದಲಾಗಿದೆ"
 msgid "Columns"
 msgstr "ಕಾಲಮ್‌ಗಳು"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/builder/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "ಕಾಲಮ್‌ಗಳು ಓದುವ ಕ್ರಮದ ಪಠ್ಯವನ್ನು ಸ್ಕ್ರಾಂಬಲ್ ಮಾಡಬಹುದು."
@@ -2960,6 +2970,7 @@ msgid "Editing session"
 msgstr "ಎಡಿಟಿಂಗ್ ಸೆಷನ್"
 
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 msgid "Education"
 msgstr "ಶಿಕ್ಷಣ"
 
@@ -2968,6 +2979,7 @@ msgid "Education · Skills · Languages"
 msgstr "ಶಿಕ್ಷಣ · ಕೌಶಲ್ಯಗಳು · ಭಾಷೆಗಳು"
 
 #: src/features/builder/basics/BasicsScreen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/AccountScreen.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Email"
@@ -2992,6 +3004,10 @@ msgstr "ಇಮೇಲ್, ಫೋನ್, ಲಿಂಕ್‌ಗಳು"
 #: src/features/public/ats-messages.ts
 msgid "Embed all fonts when exporting, so characters map the way you intended."
 msgstr "ಎಕ್ಸ್‌ಪೋರ್ಟ್ ಮಾಡುವಾಗ ಎಲ್ಲಾ ಫಾಂಟ್‌ಗಳನ್ನು ಎಂಬೆಡ್ ಮಾಡಿ, ಇದರಿಂದ ಅಕ್ಷರಗಳು ನೀವು ಉದ್ದೇಶಿಸಿದಂತೆಯೇ ಮ್ಯಾಪ್ ಆಗುತ್ತವೆ."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "Empty"
@@ -3104,6 +3120,7 @@ msgstr "ಪ್ರತಿ ಸಂಪಾದನಾ ಅವಧಿ ಉಳಿಯುತ್
 
 #: src/features/builder/shared/model.ts
 #: src/features/documents/import.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Experience"
 msgstr "ಅನುಭವ"
 
@@ -3360,6 +3377,10 @@ msgstr "ಮರೆತ ಸಂಗತಿಗಳು"
 msgid "Form answers"
 msgstr "ಫಾರ್ಮ್ ಉತ್ತರಗಳು"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Found"
+msgstr ""
+
 #. placeholder {0}: parsed?.summary.sections.length ?? 0
 #: src/features/documents/import.tsx
 msgid "Found {0} sections"
@@ -3526,6 +3547,14 @@ msgstr "ನಮಸ್ಕಾರ {0},"
 #: src/features/builder/design/DesignScreen.tsx
 msgid "Hidden"
 msgstr "ಮರೆಮಾಡಲಾಗಿದೆ"
+
+#: src/features/public/ats.tsx
+msgid "Hidden text may affect these matches."
+msgstr ""
+
+#: src/features/builder/check/CheckScreen.tsx
+msgid "Hide"
+msgstr "ಮರೆಮಾಡಿ"
 
 #: src/features/builder/share/web-page-screen.tsx
 msgid "Hide contact details"
@@ -3842,8 +3871,13 @@ msgid "Job link or posting text"
 msgstr "ಉದ್ಯೋಗ ಲಿಂಕ್ ಅಥವಾ ಉದ್ಯೋಗ ಪೋಸ್ಟ್ ಪಠ್ಯ"
 
 #: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats.tsx
 msgid "Job match"
 msgstr "ಕೆಲಸದ ಹೊಂದಾಣಿಕೆ"
+
+#: src/features/public/ats.tsx
+msgid "Job posting (optional)"
+msgstr "ಜಾಬ್ ಪೋಸ್ಟಿಂಗ್ (ಐಚ್ಛಿಕ)"
 
 #: src/features/applications/detail-sheets.tsx
 msgid "Job posting link"
@@ -4538,6 +4572,7 @@ msgstr "ಅಗತ್ಯವಾದವು"
 #: src/features/career/coach.tsx
 #: src/features/documents/actions.tsx
 #: src/features/documents/search.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProviderScreen.tsx
 msgid "Name"
 msgstr "ಹೆಸರು"
@@ -4849,6 +4884,10 @@ msgstr "ಯಾವುದೇ ಫೋನ್ ಸಂಖ್ಯೆ ಕಂಡುಬಂದ
 msgid "No proposed edits yet."
 msgstr "ಇನ್ನೂ ಸೂಚಿಸಿದ ಸಂಪಾದನೆಗಳಿಲ್ಲ."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/InsightsScreen.tsx
 msgid "No replies to chart yet"
 msgstr "ನಕ್ಷೆ ಮಾಡಲು ಇನ್ನೂ ಪ್ರತಿಕ್ರಿಯೆಗಳಿಲ್ಲ"
@@ -4948,6 +4987,11 @@ msgstr "ಹೋಲಿಸಲು ಇನ್ನೂ ಸಾಕಷ್ಟು ಅರ್ಜ
 #: src/features/today/screen.tsx
 msgid "Not for me"
 msgstr "ನನಗಲ್ಲ"
+
+#: src/features/public/ats-compatibility.tsx
+#: src/features/public/ats.tsx
+msgid "Not found"
+msgstr "ಸಿಗಲಿಲ್ಲ"
 
 #: src/features/builder/check/CheckScreen.tsx
 msgid "Not in your resume yet"
@@ -5342,6 +5386,11 @@ msgstr "ಕಾಗದ ಬದಲಾಗಿದೆ"
 msgid "Parcel & Co. asks for 3 office days, above your limit of 2."
 msgstr "Parcel & Co. ಗೆ 3 ಕಚೇರಿ ದಿನಗಳು ಬೇಕು; ನಿಮ್ಮ ಮಿತಿ 2 ಅನ್ನು ಮೀರುತ್ತದೆ."
 
+#: src/features/builder/check/CheckScreen.tsx
+#: src/features/public/ats-compatibility.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/workspace/FitScreen.tsx
 msgid "Partly supported"
 msgstr "ಭಾಗಶಃ ಬೆಂಬಲಿತ"
@@ -5467,6 +5516,7 @@ msgstr "ವ್ಯಕ್ತಿಗಳು"
 
 #: src/features/builder/basics/BasicsScreen.tsx
 #: src/features/builder/shared/model.ts
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/ProfileScreen.tsx
 msgid "Phone"
 msgstr "ದೂರವಾಣಿ"
@@ -5585,6 +5635,10 @@ msgstr "ಒಂದೇ ಕಾಲಮ್ ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ �
 #: src/features/settings/SettingsScreen.tsx
 msgid "Preferences"
 msgstr "ಆದ್ಯತೆಗಳು"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/applications/InterviewSheet.tsx
 msgid "Prepare a briefing"
@@ -5967,6 +6021,14 @@ msgstr "ಎಲ್ಲವನ್ನೂ ತಿರಸ್ಕರಿಸಿ"
 msgid "Rejected"
 msgstr "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/career/coach.tsx
 #: src/features/workspace/DebriefScreen.tsx
 msgid "Remember"
@@ -6109,9 +6171,17 @@ msgstr "ಆಫರ್‌ಗೆ ಉತ್ತರಿಸಿ"
 msgid "Reply to the offer by {0}"
 msgstr "{0} ಒಳಗೆ ಆಫರ್‌ಗೆ ಉತ್ತರಿಸಿ"
 
+#: src/features/public/ats-compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/AIScreen.tsx
 msgid "Requests by feature, last 30 days"
 msgstr "ವೈಶಿಷ್ಟ್ಯವಾರು ವಿನಂತಿಗಳು, ಕಳೆದ 30 ದಿನಗಳು"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/workspace/FitScreen.tsx
 msgid "requirements have evidence"
@@ -6229,6 +6299,7 @@ msgstr "ಮರುಪ್ರಯತ್ನಿಸಿ"
 
 #: src/data/failures.ts
 #: src/features/builder/assistant/proposals-screen.tsx
+#: src/features/public/ats-compatibility.tsx
 #: src/features/settings/SignOutDialog.tsx
 msgid "Review"
 msgstr "ವಿಮರ್ಶೆ"
@@ -6869,8 +6940,13 @@ msgstr "ಸನ್ನಿವೇಶ"
 
 #: src/features/builder/shared/model.ts
 #: src/features/career/facts.tsx
+#: src/features/public/ats-compatibility.tsx
 msgid "Skills"
 msgstr "ಕೌಶಲ್ಯಗಳು"
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/ui/DevMenu.tsx
 msgid "Slow animations ×5"
@@ -6911,6 +6987,10 @@ msgstr "ಕೆಲವು ರೆಸ್ಯೂಮ್ ಪಠ್ಯ ಬಿಟ್ಟು
 #: src/features/builder/check/issues.ts
 msgid "Some systems mishandle images, and photos are discouraged in some countries."
 msgstr "ಕೆಲವು ವ್ಯವಸ್ಥೆಗಳು ಚಿತ್ರಗಳನ್ನು ತಪ್ಪಾಗಿ ನಿರ್ವಹಿಸುತ್ತವೆ ಮತ್ತು ಕೆಲವು ದೇಶಗಳಲ್ಲಿ ಫೋಟೋಗಳನ್ನು ವಿರೋಧಿಸಲಾಗುತ್ತದೆ."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/public/ats-messages.ts
 msgid "Some text falls outside the page."
@@ -7415,6 +7495,10 @@ msgstr "ಪುಟಗಳು ಚಿತ್ರಗಳಾಗಿವೆ, ಅವುಗಳ
 msgid "The passwords don't match."
 msgstr "ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ."
 
+#: src/features/public/ats.tsx
+msgid "The PDF goes to your server. The posting stays on this device."
+msgstr ""
+
 #: src/api/ai-consent.ts
 msgid "The posting text or retrieved page. Links also go to the reader and the site being read."
 msgstr "ಪೋಸ್ಟಿಂಗ್ ಪಠ್ಯ ಅಥವಾ ಪಡೆದ ಪುಟ. ಲಿಂಕ್‌ಗಳು ರೀಡರ್ ಮತ್ತು ಓದಲಾಗುತ್ತಿರುವ ತಾಣಕ್ಕೂ ಹೋಗುತ್ತವೆ."
@@ -7467,6 +7551,10 @@ msgstr "ಮೊದಲ ಪುಟದ ಮೇಲ್ಭಾಗ ಹೆಸರಿನಂತ
 msgid "The version is deleted. The resume as it is now doesn't change."
 msgstr "ಆವೃತ್ತಿ ಅಳಿಸಲಾಗುತ್ತದೆ. ಪ್ರಸ್ತುತ ರೆಸ್ಯೂಮ್ ಬದಲಾಗುವುದಿಲ್ಲ."
 
+#: src/features/public/ats-compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/settings/PreferencesScreen.tsx
 msgid "Theme"
 msgstr "ಥೀಮ್"
@@ -7482,6 +7570,10 @@ msgstr "ಪ್ರೊಫೈಲ್, ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಅಥ
 #: src/features/public/ats-messages.ts
 msgid "There is no summary paragraph."
 msgstr "ಯಾವುದೇ ಸಾರಾಂಶ ಪ್ಯಾರಾಗ್ರಾಫ್ ಇಲ್ಲ."
+
+#: src/features/public/ats-compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/features/documents/trash.tsx
 msgid "They can't be restored."

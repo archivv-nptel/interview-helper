@@ -29,7 +29,16 @@ function pdfFile() {
 
 it("checks an anonymous PDF upload with the real reader and rejects non-PDF bytes", async () => {
 	const context = { locale: "en-US" as const, reqHeaders: new Headers(), trustedClient: "127.0.0.1" };
-	const report = await call(checkPdf, { file: pdfFile() }, { context });
+	const resHeaders = new Headers();
+	const report = await call(
+		checkPdf,
+		{ file: pdfFile(), jobDescription: "Required: SQL" },
+		{ context: { ...context, resHeaders } },
+	);
+	expect(resHeaders.get("Cache-Control")).toBe("private, no-store");
+	expect(report.simulation?.workday.email).toBe("missing");
+	expect(report.simulation?.greenhouse.phone).toBe("missing");
+	expect(report.jd?.skillGaps).toEqual([{ skill: "SQL", key: "sql", priority: "required", related: [] }]);
 	expect(report.document).toMatchObject({ pageCount: 1, truncated: false, wordCount: 4 });
 	expect(report.file.magicBytesOk).toBe(true);
 	expect(report.fullText).toContain("Ada Lovelace analytical engines");

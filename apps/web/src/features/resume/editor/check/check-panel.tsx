@@ -317,11 +317,11 @@ async function checkExportedPdf(data: ResumeData) {
 
 /**
  * Also check the exported PDF: renders it, runs the file-level engine on it in this tab and reports in a toast.
- * What it found is pinned to the page, and its full report opens from the toast or a pin.
+ * Its full report stays available for this revision even when there are no issues to pin.
  */
 function DeepCheck({ data }: { data: ResumeData }) {
 	const [running, setRunning] = useState(false);
-	const report = useEditorStore((state) => state.exportCheck?.report ?? null);
+	const report = useEditorStore((state) => (state.exportCheck?.data === data ? state.exportCheck.report : null));
 	const reportOpen = useEditorStore((state) => state.exportReportOpen);
 
 	const run = async () => {
@@ -371,6 +371,11 @@ function DeepCheck({ data }: { data: ResumeData }) {
 						)
 					}
 				/>
+				{report?.simulation && (
+					<Button variant="secondary" onClick={() => useEditorStore.setState({ exportReportOpen: true })}>
+						<Trans>Parser simulator</Trans>
+					</Button>
+				)}
 			</List>
 
 			<Dialog

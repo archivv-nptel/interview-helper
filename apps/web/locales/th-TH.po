@@ -5339,6 +5339,10 @@ msgstr "คอลัมน์"
 msgid "Columns are matched for you. Check the match before anything is saved."
 msgstr "ระบบจับคู่คอลัมน์ให้แล้ว ตรวจการจับคู่ก่อนบันทึก"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Columns can mix sections. Check the reading order or try a single column."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "คอลัมน์สามารถสลับข้อความลำดับที่อ่านได้"
@@ -8254,6 +8258,7 @@ msgstr "แนวบรรณาธิการ"
 msgid "Edits go to a copy, never to this resume."
 msgstr "การแก้ไขจะไปที่สำเนา ไม่แก้เรซูเม่นี้"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
@@ -8269,6 +8274,7 @@ msgctxt "Template style tag"
 msgid "Efficient"
 msgstr "มีประสิทธิภาพ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/settings/account/profile.tsx
@@ -8324,6 +8330,10 @@ msgstr "นายจ้าง"
 #: src/features/career/workspace/application-packet.tsx
 msgid "Employer-form packet"
 msgstr "ชุดเอกสารสำหรับแบบฟอร์มของนายจ้าง"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Employment dates"
+msgstr ""
 
 #: src/features/documents/document-card.tsx
 msgid "Empty letter"
@@ -8628,6 +8638,7 @@ msgstr "ออกจากโหมดโฟกัส"
 msgid "Expected"
 msgstr "คาดหมาย"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/knowledge/fact-categories.ts
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
@@ -8845,6 +8856,10 @@ msgstr "ลดคอลัมน์"
 #: src/features/homepage/prepare.tsx
 msgid "Fewer support tickets isn’t backed by a number yet. Say it as something you noticed."
 msgstr "“ตั๋วซัพพอร์ตลดลง” ยังไม่มีตัวเลขยืนยัน ให้พูดเป็นสิ่งที่คุณสังเกตเห็น"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Field"
+msgstr ""
 
 #. placeholder {0}: i18n.number(index + 1)
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9277,6 +9292,10 @@ msgstr "การจัดรูปแบบ"
 #: src/features/documents/import/import-page.tsx
 msgid "found"
 msgstr "พบ"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Found"
+msgstr ""
 
 #. placeholder {0}: step.sections
 #. placeholder {1}: step.entries
@@ -10646,8 +10665,8 @@ msgid "Job posting (optional)"
 msgstr "ประกาศงาน (ไม่บังคับ)"
 
 #: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>optional · adds a keyword match</0>"
-msgstr "ประกาศงาน <0>ไม่บังคับ · เพิ่มการจับคู่คีย์เวิร์ด</0>"
+msgid "Job posting <0>optional · compares skills and terms</0>"
+msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -12497,6 +12516,7 @@ msgstr "หน้าที่ของฉันคือหาสาเหตุ
 #: src/features/applications/components/detail/contacts.tsx
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/applications/components/manage-lanes-sheet.tsx
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/auth/pages/register.tsx
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
@@ -13161,6 +13181,10 @@ msgstr "ไม่มีคำถามที่ต้องถามก่อน
 msgid "No recorded answers are available."
 msgstr "ไม่มีคำตอบที่บันทึกไว้ให้ใช้งาน"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "No related skill found."
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "No replies yet"
 msgstr "ยังไม่มีการตอบกลับ"
@@ -13414,6 +13438,7 @@ msgstr "ไม่ใช่สำหรับฉัน"
 msgid "not found"
 msgstr "ไม่พบ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Not found"
 msgstr "ไม่พบ"
@@ -14578,6 +14603,11 @@ msgstr "Parcel & Co."
 msgid "Parcel & Co. · Porto"
 msgstr "Parcel & Co. · Porto"
 
+#: src/features/ats-checker/report/compatibility.tsx
+#: src/features/resume/editor/check/check-panel.tsx
+msgid "Parser simulator"
+msgstr ""
+
 #: src/features/settings/account/profile.tsx
 msgid "Part of every public link. Old links keep working for 30 days after a change."
 msgstr "เป็นส่วนหนึ่งของทุกลิงก์สาธารณะ ลิงก์เดิมจะยังใช้งานได้อีก 30 วันหลังจากเปลี่ยนแปลง"
@@ -14809,6 +14839,7 @@ msgstr "ต่อปี"
 msgid "Persian"
 msgstr "เปอร์เซีย"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/resume/editor/check/parser-view.tsx
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/entries.tsx
@@ -15180,6 +15211,10 @@ msgstr "การตั้งค่าที่ต้องการ"
 #: src/features/career/career-page.tsx
 msgid "Preferences · what you are looking for"
 msgstr "ความต้องการ · สิ่งที่คุณกำลังมองหา"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Preferred"
+msgstr ""
 
 #: src/features/career/today.tsx
 #: src/features/homepage/footer.tsx
@@ -16129,6 +16164,14 @@ msgstr "ปฏิเสธแล้ว"
 msgid "Rejected"
 msgstr "ถูกปฏิเสธ"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related experience in your resume includes {examples}."
+msgstr ""
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Related skills can help you describe experience. Only add a skill you have used."
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Relationship"
 msgstr "ความสัมพันธ์"
@@ -16560,6 +16603,10 @@ msgstr "ตอบข้อเสนองานภายใน {0} · {deadlineR
 msgid "Report a bug"
 msgstr "รายงานข้อผิดพลาด"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Requested"
+msgstr ""
+
 #: src/features/settings/profile.tsx
 msgid "Requested amount"
 msgstr "จำนวนเงินที่ต้องการ"
@@ -16572,6 +16619,10 @@ msgstr "เงินเดือนที่ต้องการ"
 #: src/features/resume/share/share-panel.tsx
 msgid "Require a password"
 msgstr "ต้องใช้รหัสผ่าน"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Required"
+msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/workspace/fit.tsx
@@ -16943,6 +16994,7 @@ msgstr "กลับไปที่แอปพลิเคชันแล้ว
 msgid "Reuse scope"
 msgstr "ขอบเขตการใช้ซ้ำ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/career/today.tsx
 #: src/features/career/workspace/application-packet.tsx
 #: src/features/career/workspace/debrief.tsx
@@ -18828,11 +18880,16 @@ msgstr "ขนาด"
 msgid "Skill"
 msgstr "ทักษะ"
 
+#: src/features/ats-checker/report/compatibility.tsx
 #: src/features/homepage/check.tsx
 #: src/features/homepage/sheet.tsx
 #: src/libs/resume/section.tsx
 msgid "Skills"
 msgstr "ทักษะ"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Skills to review"
+msgstr ""
 
 #: src/features/assistant/tool-approvals.tsx
 msgid "Skip"
@@ -18936,6 +18993,10 @@ msgstr "บางระบบจัดการรูปภาพในทาง
 #: src/features/resume/editor/check/issues.ts
 msgid "Some systems only recognize links that start with https://. This one reads as plain text: “{value}”."
 msgstr "บางระบบรู้จักเฉพาะลิงค์ที่ขึ้นต้นด้วย https://. อันนี้อ่านเป็นข้อความธรรมดา: “{value}”"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "Some text could not be checked. Verify missing fields in the original PDF."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Some text falls outside the page."
@@ -20579,6 +20640,10 @@ msgstr "เวอร์ชันที่ส่งถึง {company} เมื�
 msgid "The Word document's text."
 msgstr "ข้อความในเอกสาร Word"
 
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "The Workday model looks for contact details at the top and dates under Experience. The Greenhouse model also checks later contact details and dates next to job titles."
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/preferences/theme.tsx
 #: src/features/settings/preferences.tsx
@@ -20620,6 +20685,10 @@ msgstr "การแก้ไขเหล่านี้มาจากก่อ
 #: src/features/assistant/conversation.tsx
 msgid "These edits use a job posting, so they go to a copy of this resume made for that job. Copy it for the job and ask again there; this resume stays unchanged."
 msgstr "การแก้ไขเหล่านี้ใช้ประกาศงาน จึงต้องไปที่สำเนาของเรซูเม่นี้ที่สร้างไว้สำหรับงานนั้น คัดลอกให้เป็นของงานนั้นแล้วถามใหม่ที่นั่น เรซูเม่นี้ไม่เปลี่ยนแปลง"
+
+#: src/features/ats-checker/report/compatibility.tsx
+msgid "These estimates use two reading strategies. Actual systems vary. No data goes to Workday or Greenhouse."
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "These four follow the resume. Turn matching off to set them for this letter only; it starts from the values above."
