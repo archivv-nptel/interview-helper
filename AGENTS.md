@@ -154,3 +154,9 @@ files).
 - Deployment smoke tests create and delete accounts; run them only against a dedicated test installation
   (`docs/contributing/deployment-checks.mdx`).
 - CodeRabbit is not set up for automatic reviews; don't wait for it.
+
+
+## Exact 100% 4-Layer Production Standard
+- Follow `docs/engineering/verification.md`, `docs/engineering/incidents.md`, and `docs/engineering/controls.md`.
+- Production API routes MUST use `apps/server/src/http/prod-auth-guard.ts` (never raw spoofable `x-tenant-id`, `x-actor-id`, `x-actor-roles`, or `x-actor-permissions` headers) and live Drizzle repositories (never volatile in-memory Maps).
+- Never use `Closes #1`, `Fixes #1`, `Closes #2`, or `Fixes #2` on master tracker issues; always use `Part of #<tracker> (<FEATURE_IDs>)`.

@@ -1,0 +1,7 @@
+/.github/workflows/ @archivv-nptel
+/scripts/ci/ @archivv-nptel
+/ci/ @archivv-nptel
+/docs/engineering/ @archivv-nptel
+/apps/server/src/http/prod-auth-guard.ts @archivv-nptel
+/AGENTS.md @archivv-nptel
+/CONTRIBUTING.md @archivv-nptel
