@@ -1,0 +1,6 @@
+import { interviewHelperFeatureF33Table } from "@reactive-resume/db/schema/features/r19-f33";
+import { DrizzleProdFeatureRepository } from "../prod-foundation-repository";
+
+export function createR19F33Repository() {
+	return new DrizzleProdFeatureRepository("R19-F33", interviewHelperFeatureF33Table);
+}
