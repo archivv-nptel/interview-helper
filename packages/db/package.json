@@ -14,7 +14,8 @@
 		},
 		"./schema": {
 			"default": "./src/schema/index.ts"
-		}
+		},
+		"./schema/features/*": "./src/schema/features/*.ts"
 	},
 	"scripts": {
 		"db:generate": "drizzle-kit generate",
